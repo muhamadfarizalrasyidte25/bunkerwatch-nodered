@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d2339">
+  <title>BunkerWatch | Metering BBM kapal</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMwRDIzMzkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzNkRCQzEiIHN0cm9rZS13aWR0aD0iMy43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02IDE2UTEzIDkgMjAgMTZUMzQgMTYiLz48cGF0aCBkPSJNNiAyNFExMyAxNyAyMCAyNFQzNCAyNCIvPjwvZz48L3N2Zz4K">
+  <style>:root{--navy:#0d2339;--text:#102c43;--muted:#586e81;--edge:#dfe7ee;--bg:#f3f6f9;--teal:#00796d;--teal100:#e1f7f2;--accent:#36dbc1;--red:#b83138;--orange:#9a5602;--sidebar:224px;--pad:32px;--gap:16px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:90px}
+body,button,select,input{font:400 14px/1.5 Inter,"Segoe UI",Arial,sans-serif;color:var(--text);letter-spacing:-.015em}
+body{margin:0;background:var(--bg);font-variant-numeric:tabular-nums}
+button,a,select,input{-webkit-tap-highlight-color:transparent}
+button,a,select{cursor:pointer}
+button,select,input,.btn{border-radius:9px;border:1px solid var(--edge);padding:9px 14px;background:white;min-height:39px;max-width:100%}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700;line-height:1.3;text-align:center}
+button,.btn,a,select{transition:background-color .15s,color .15s,border-color .15s}
+button:hover,.btn:hover,select:hover{border-color:#9db5be;background:#f5f9fb}
+button:disabled{cursor:wait;opacity:.6}
+select{font-size:13px;padding:6px 10px}
+input{min-width:0;width:100%}
+input[type="checkbox"]{min-height:16px;width:16px;margin:0;accent-color:var(--teal)}
+button.primary,.btn.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover,.btn.primary:hover{background:#005e55}
+:focus-visible{outline:3px solid #159bd1;outline-offset:3px}
+main:focus{outline:none}
+a{color:var(--teal);text-decoration:none}
+p,h1,h2,h3,h4,dl,dd,ol,ul{margin:0}
+h1,h2,h3,.brand,.value,.figure{letter-spacing:-.035em}
+h1{font-size:28px;line-height:1.25}
+h2{font-size:17px;line-height:1.35}
+h3{font-size:15px}
+small,p,.hint{color:var(--muted);font-size:13px}
+small,.hint{font-size:12px}
+i,svg.icon{display:inline-flex;flex-shrink:0;width:19px;height:19px;align-items:center;justify-content:center;vertical-align:middle}
+.iconBtn{min-height:32px;min-width:32px;border:none;padding:5px}
+.skip{position:fixed;top:-100px;background:#fff;z-index:20;padding:12px}
+.skip:focus{top:10px;left:10px}
+aside{position:fixed;inset:0 auto 0 0;z-index:5;width:var(--sidebar);background:var(--navy);color:#fff;display:flex;flex-direction:column;overflow:auto}
+.brand,.mobileBrand{display:flex;align-items:center;gap:7px;color:#fff;font-size:19px;font-weight:700}
+.brand{padding-left:18px;min-height:72px;border-bottom:1px solid #ffffff12}
+.navHeading{margin:38px 27px 15px;color:#89a4ba;font-size:10px;letter-spacing:.16em;font-weight:700}
+nav{display:flex;flex-direction:column;gap:6px;padding:0 14px}
+nav a{position:relative;display:flex;align-items:center;gap:12px;color:#bbcede;border-radius:9px;min-height:46px;padding:0 13px;font-size:14px}
+nav a:hover{background:#ffffff0c;color:#fff}
+nav a[aria-current]{background:#1a424d;color:#65ebd5;font-weight:700}
+nav b{background:#ffe3bd;color:#8f4000;padding:1px 6px;border-radius:6px;font-size:11px;margin-left:auto}
+.sideFoot{margin-top:auto}
+.sideFoot>svg{display:block;width:100%;margin-bottom:17px}
+.readonly{display:flex;gap:11px;align-items:center;padding:22px 14px 24px 23px;border-top:1px solid #ffffff1c;font-size:12px;color:#dbe7ef}
+.readonly small{display:block;color:#95adbf;font-size:11px}
+.readonly i{color:#80d1c3}
+header,#topState,.crumb,.title,.panelHead,.row,.tools,.tileHead,.chip,.pill,.link,.empty,.alarmActions,.notice,.alarmText{display:flex;align-items:center}
+header{height:72px;position:sticky;top:0;z-index:4;justify-content:space-between;gap:12px;padding:0 var(--pad);background:white;border-bottom:1px solid var(--edge);margin-left:var(--sidebar)}
+.mobileBrand{display:none}
+.crumb{gap:12px;color:var(--muted);font-size:14px}
+.crumb>i:first-child,.crumb>i:first-child .icon{width:24px;height:24px;color:var(--teal)}
+.crumb>i:nth-child(3) .icon{width:15px;stroke:#8ca2b1}
+.crumb strong{color:var(--text)}
+#topState{gap:14px;font-size:13px}
+.clock{padding-left:16px;border-left:1px solid var(--edge);font-size:13px}
+.clock span{color:var(--muted);font-size:11px}
+.pill,.chip{width:fit-content;flex-shrink:0;gap:6px;white-space:nowrap;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+.chip{border-radius:6px}
+.pill .icon,.chip .icon{width:15px;height:15px}
+.pill.dot:before,.legendDot{content:"";display:inline-block;border-radius:50%;height:7px;width:7px;background:currentColor}
+.normal{background:var(--teal100);color:#006a5b}
+.warning{background:#fff2d8;color:var(--orange)}
+.critical{background:#feeaeb;color:var(--red)}
+.muted{background:#eef3f7;color:#4b6578}
+.sim{background:#eaf1fe;color:#275eae}
+main{margin-left:var(--sidebar);padding:24px var(--pad) 36px}
+main>*{max-width:1550px;margin-inline:auto}
+.title{justify-content:space-between;gap:15px;margin-bottom:21px}
+.title p{margin-top:4px}
+#page,.stack{display:grid;gap:var(--gap);min-width:0;grid-template-columns:minmax(0,1fr);align-content:start}
+.panel,.tile{border:1px solid var(--edge);box-shadow:0 2px 4px #12345104;border-radius:14px;min-width:0;background:#fff}
+.panel{padding:20px 22px}
+.panelHead,.row{justify-content:space-between;gap:10px}
+.panelHead{min-height:28px}
+.panelHead p{margin-top:4px}
+.tools{gap:10px;flex-wrap:wrap}
+.link{font-weight:700;gap:3px;font-size:13px;white-space:nowrap}
+.link .icon{width:16px;height:16px}
+.link:hover{text-decoration:underline}
+.split,.equal,.metrics{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,2fr) minmax(315px,1fr)}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;overflow:hidden;padding:17px 19px 0;display:block;color:var(--text);transition:border-color .15s}
+.tile:hover{border-color:var(--series)}
+.tileHead{justify-content:space-between;gap:8px;color:#466176;font-size:14px;font-weight:700}
+.tileHead>span{color:var(--series);background:color-mix(in srgb,var(--series) 10%,white);width:32px;height:32px;display:grid;place-items:center;border-radius:10px}
+.tileHead .icon{width:19px;height:19px}
+.value{font-size:clamp(25px,2.12vw,36px);line-height:1.2;font-weight:700;display:flex;align-items:baseline;gap:7px;margin-top:5px;flex-wrap:wrap}
+.unit,.value .unit,.figure .unit{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:-.015em}
+.spark{height:42px;margin:9px -19px 0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.spark svg{height:100%;width:100%}
+.stale .spark,.stale .value{opacity:.55}
+.tile.alert{border-color:#efad52}
+.tile.alert .value{color:var(--orange)}
+.chartPanel{display:flex;flex-direction:column}
+.chartPanel .panelHead{align-items:flex-start}
+.chartPanel .tools select{min-height:35px}
+.chartTop{display:flex;justify-content:space-between;gap:12px;margin:15px 0 6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.chartTop .tools{gap:7px}
+.plot{min-height:190px;flex:1;position:relative;touch-action:pan-y;cursor:crosshair}
+.plot>svg{position:absolute;inset:0;height:100%;width:100%;display:block;overflow:visible}
+.plot.tall{min-height:320px}
+.plot .blank{min-height:170px}
+.tracker{position:absolute;pointer-events:none;top:9px;width:1px;bottom:28px;background:#6e8797}
+.tracker b{height:10px;width:10px;border:2px solid white;border-radius:50%;position:absolute;left:-4.5px;background:var(--series);box-shadow:0 0 0 1px var(--series)}
+.tooltip{position:absolute;pointer-events:none;z-index:2;top:10px;background:#0d2339ee;color:white;box-shadow:0 3px 10px #18364815;padding:9px 12px;font-size:12px;border-radius:8px}
+.tooltip small{display:block;color:#cbe1ef;margin-bottom:3px}
+.healthList{margin-top:12px}
+.healthItem{padding:15px 0;display:flex;align-items:center;gap:11px}
+.healthItem+.healthItem{border-top:1px solid #eaf0f4}
+.healthItem:last-child{padding-bottom:3px}
+.healthItem .circle,.alarmIcon{border-radius:50%;min-width:34px;height:34px;display:grid;place-items:center}
+.healthItem .circle .icon,.alarmIcon .icon{height:18px;width:18px}
+.healthItem strong,.healthItem small,.alarmRow strong,.alarmRow small{display:block}
+.healthItem small{margin-top:3px}
+.healthItem strong{font-size:13px}
+.healthItem>b{margin-left:auto;font-size:13px;white-space:nowrap}
+.healthItem .text{min-width:0}
+.healthItem .text strong,.alarmText strong{font-size:13px}
+.healthItem .text small,.alarmText small{line-height:1.5}
+.empty,.blank{justify-content:center;gap:12px;color:var(--muted)}
+.empty{min-height:86px;background:#f7f9fb;border-radius:10px;margin-top:12px;padding:16px}
+.empty strong{font-size:13px;color:var(--text)}
+.empty .icon,.blank .icon{width:25px;height:25px;color:#6c879a}
+.blank{display:flex;align-items:center;flex-direction:column;min-height:130px;font-size:13px;text-align:center}
+.notice{gap:12px;border-radius:12px;margin-bottom:16px;padding:12px 16px;border:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.notice .icon{align-self:flex-start;margin-top:2px}
+.notice strong{font-size:14px}
+.notice p{color:inherit;font-size:13px}
+.notice a{color:inherit;margin-left:auto}
+.notice a .icon{align-self:center;margin-top:0}
+.alarmRow{display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--edge)}
+.alarmRow:last-child{border-bottom:none;padding-bottom:2px}
+.alarmText{flex:1;gap:12px;overflow-wrap:anywhere}
+.alarmText p{margin:3px 0}
+.alarmActions{margin-left:auto;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.alarmActions .btn,.alarmActions button{min-height:33px;padding:7px 13px;font-size:12px}
+.alarmActions small{max-width:180px;overflow-wrap:anywhere}
+.eventList{margin-top:9px}
+.alarmSummary,.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.alarmSummary button{font-size:14px;min-height:68px;justify-content:flex-start;text-align:left;padding:14px 18px}
+.alarmSummary button[aria-pressed="true"]{border-color:var(--teal);background:#e5f8f4;color:#006c60}
+.alarmSummary b{font-size:23px;letter-spacing:-.03em;margin-left:auto}
+.stats{border-top:1px solid var(--edge);padding-top:16px;margin-top:15px}
+.figure{font-size:23px;font-weight:700;line-height:1.35}
+.stat .figure{margin-top:4px}
+dl.specs{margin-top:14px}
+.specs div{display:flex;align-items:baseline;gap:20px;justify-content:space-between;padding:11px 0;font-size:13px}
+.specs div+div{border-top:1px solid #eaf0f4}
+.specs dt{color:var(--muted)}
+.specs dd{text-align:right;font-weight:700}
+.info{margin-top:15px;border-radius:10px;padding:13px 15px;background:#f1f6fa;color:#425e74;font-size:13px}
+.info .icon{width:16px;height:16px;vertical-align:text-bottom;margin-right:4px}
+.panel>.tools:last-child{margin-top:16px}
+.tableWrap{overflow:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--edge)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);background:#f5f8fb}
+tr:last-child td{border-bottom:0}
+.checkLabel{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
+dialog{border:none;border-radius:18px;box-shadow:0 20px 55px #08213630;width:min(94vw,510px);max-height:90dvh;padding:24px;color:var(--text)}
+dialog::backdrop{background:#071b30a3;backdrop-filter:blur(3px)}
+dialog h2{font-size:20px}
+dialog .panelHead{margin-bottom:12px}
+dialog form{display:grid;gap:15px}
+dialog label{display:block;font-size:13px;font-weight:700}
+dialog label input{margin-top:6px;font-weight:400}
+dialog .equal{gap:12px}
+dialog .tools{justify-content:flex-end}
+.demoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.demoGrid button{display:block;text-align:left;padding:13px}
+.demoGrid button[aria-pressed=true]{border-color:var(--teal);background:#e6f8f4}
+.demoGrid .icon{margin-right:7px;vertical-align:middle;width:17px;height:17px}
+.demoGrid small{display:block;font-weight:400;line-height:1.45;margin-top:6px}
+#toast{position:fixed;z-index:10;bottom:20px;right:22px;max-width:420px;background:#0d2339;color:white;border-radius:12px;padding:14px 18px;box-shadow:0 6px 20px #102c431f;font-size:13px}
+.formError:not(:empty){color:var(--red);margin-top:15px}
+@media(max-width:1280px){
+ :root{--sidebar:204px;--pad:24px}
+ .panel{padding:18px}
+ .brand{padding-left:14px}
+ .tile{padding:14px 15px 0}
+ .spark{margin-inline:-15px}
+ .healthItem{gap:9px}
+ nav a{font-size:13px;gap:10px;padding:0 10px}
+ .healthItem .text small{font-size:11px}
+}
+@media(max-width:1120px){
+ :root{--sidebar:75px;--pad:20px;--gap:14px}
+ .sideFoot,.navHeading,.brand .wide,nav .wide{display:none}
+ .brand{justify-content:center;padding:0;gap:0;font-size:0}
+ nav{padding:24px 5px 0}
+ nav a{justify-content:center;flex-direction:column;gap:5px;padding:9px 0;font-size:10px}
+ nav b{position:absolute;right:2px;top:3px;padding:0 4px}
+ .tileHead{font-size:13px}
+ .tileHead>span{width:28px;height:28px}
+ .value{font-size:24px}
+ .unit,.value .unit{font-size:12px}
+ .healthItem .circle{display:none}
+ .split{grid-template-columns:minmax(0,1.8fr) minmax(265px,1fr)}
+ .metrics{gap:12px}
+}
+@media(max-width:900px){
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .equal,.split{grid-template-columns:minmax(0,1fr)}
+ .healthItem .circle{display:grid}
+ .healthItem .text small{font-size:12px}
+ .clock{display:none}
+ .plot{min-height:210px}
+ .plot.tall{min-height:270px}
+ .spark{height:32px}
+ .alarmSummary button{padding:10px;font-size:13px}
+ .chartPanel .panelHead{flex-wrap:wrap}
+}
+@media(max-width:700px){
+ :root{--sidebar:0px;--pad:15px;--gap:12px}
+ aside{inset:auto 0 0 0;width:100%;overflow:visible;padding-bottom:env(safe-area-inset-bottom)}
+ nav{padding:0 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+ nav a{font-size:11px;min-height:65px;border-radius:0}
+ nav b{right:calc(50% - 24px);top:5px}
+ .brand,.crumb,.wide{display:none}
+ header{height:60px;gap:5px;padding-inline:12px}
+ #topState{gap:6px}
+ .mobileBrand{display:flex;gap:6px;color:var(--navy);font-size:15px;letter-spacing:-.035em}
+ .chip,.pill{font-size:11px;padding:4px 8px;gap:4px}
+ .chip .icon{display:none}
+ main{padding-top:18px;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .title{margin-bottom:16px;align-items:flex-start;position:relative;display:block}
+ h1{font-size:22px;padding-right:80px;min-height:34px;line-height:1.5}
+ h2{font-size:16px}
+ .title p{font-size:12px;margin-top:5px}
+ #openDemo{padding:7px 10px;min-height:33px;font-size:12px;position:absolute;top:0;right:0;gap:5px}
+ #openDemo span:first-letter{text-transform:uppercase}
+ #openDemo i,#openDemo svg{height:15px;width:15px}
+ .panel{padding:15px}
+ .tile{padding:12px 13px 0}
+ .tileHead{gap:5px;font-size:12px}
+ .tileHead>span{height:25px;width:25px;border-radius:8px}
+ .tileHead .icon{width:16px;height:16px}
+ .spark{height:29px;margin-top:6px}
+ .value{font-size:clamp(19px,5.3vw,26px);gap:4px}
+ .unit,.value .unit,.figure .unit{font-size:11px}
+ .panelHead p,.hint{font-size:11px}
+ .chartPanel .panelHead select{font-size:12px;min-height:33px;padding:5px 7px}
+ .tools{gap:7px}
+ .plot{min-height:178px}
+ .plot.tall{min-height:225px}
+ .chartTop{margin-top:13px;font-size:11px;gap:4px}
+ .link{font-size:12px}
+ .alarmSummary{gap:8px}
+ .alarmSummary button{flex-direction:column-reverse;align-items:center;min-height:72px;gap:2px;font-size:11px;text-align:center;padding:8px 5px}
+ .alarmSummary button b{margin:0;font-size:22px}
+ .alarmRow,.notice{gap:8px;align-items:flex-start;flex-wrap:wrap}
+ .notice{display:grid;grid-template-columns:auto 1fr;padding:12px}
+ .notice a{grid-column:2;margin-left:0}
+ .notice p{font-size:12px}
+ .alarmText{align-items:flex-start;flex-basis:100%;gap:9px}
+ .alarmActions{margin-left:43px;justify-content:flex-start;gap:6px}
+ .alarmActions small{max-width:unset}
+ .alarmText small{font-size:11px}
+ .alarmActions button{font-size:12px}
+ .alarmIcon{min-width:30px;height:30px}
+ .alarmIcon .icon{width:16px;height:16px}
+ .empty{justify-content:flex-start;min-height:72px;padding:12px}
+ .empty p{font-size:12px}
+ .stats{gap:8px}
+ .figure{font-size:18px;overflow-wrap:anywhere}
+ .stat small{font-size:11px}
+ .specs div{font-size:12px;gap:8px}
+ .info{font-size:12px}
+ .tableWrap{margin-inline:-15px}
+ dialog{padding:18px}
+ dialog .equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .demoGrid button{padding:11px 8px;font-size:12px}
+ .demoGrid small{font-size:11px}
+ #toast{left:15px;right:15px;bottom:80px}
+}
+@media(max-width:370px){
+ :root{--pad:11px;--gap:9px}
+ .mobileBrand{font-size:13px}
+ .mobileBrand img{height:27px;width:27px}
+ header{padding-inline:9px}
+ #topState .pill,#topState .chip{padding:4px 6px;font-size:10px}
+ .tile{padding:10px 9px 0}
+ .metrics{gap:8px}
+ .panel{padding:13px}
+ h1{font-size:20px}
+ .value{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.raw p{font-size:12px;margin-top:6px}.raw{padding-block:15px}
+.mqttPanel{padding-block:13px}
+.mqttHead,.mqttHead h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.mqttHead h2{font-size:14px;gap:7px}
+.mqttHead h2 .icon{color:var(--teal)}
+.mqttHead small b{color:var(--text)}
+.mqttHead small+small{margin-left:auto}
+.mqttPanel p{font-size:12px;margin-top:8px}
+.mqttFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;border-top:1px solid var(--edge);padding-top:9px;margin-top:10px;overflow-wrap:anywhere}
+.mqttFields dt,.mqttFields span{font-size:12px;color:var(--muted);font-weight:400}
+.mqttFields dd{font-size:15px;font-weight:700}
+.mqttFields.historic dd{color:var(--muted)}
+@media(max-width:800px){
+ .mqttFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mqttHead small+small{margin-left:0}
+}
+@media(max-width:450px){
+ .mqttHead{gap:5px 9px}
+ .mqttHead small,.mqttFields dt{font-size:11px}
+ .mqttFields{gap:6px 10px}
+ .mqttFields dd{font-size:14px}
+}
+.fluid{color:var(--muted);display:flex;align-items:center;gap:8px;font-size:13px}
+.fluid select{font-weight:700}
+#unitsForm label select{display:block;margin-top:6px;width:100%}
+@media(max-width:700px){
+ .titleTools{margin-top:9px;justify-content:space-between}
+ .titleTools #openDemo{position:static}
+ .title h1{padding-right:0}
+ .fluid .wide{display:inline}
+ .fluid select{font-size:12px;min-height:33px;padding-block:5px}
+}
+@media(max-width:370px){.spark{margin-inline:-9px}}
+.tubing{padding-block:15px}
+.tubing p{margin-top:7px;font-size:12px}
+.tubing .panelHead{flex-wrap:wrap}
+#transferExpected{border:0;padding:4px 7px;min-height:32px;font-size:12px}
+#transferExpected:disabled{cursor:not-allowed}
+.switchRail{display:flex;align-items:center;border-radius:15px;width:34px;height:20px;padding:3px;background:#8395a5}
+.switchRail::after{content:"";display:block;width:14px;height:14px;background:white;border-radius:50%}
+[aria-checked="true"] .switchRail{background:var(--teal);justify-content:flex-end}
+.tubeStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid var(--edge);margin:12px 0;padding-top:11px}
+.tubeStats strong{display:block;font-size:18px;letter-spacing:-.025em}
+.demoGrid [data-scenario="restriction"]{grid-column:1/-1}
+@media(max-width:700px){
+ .tubeStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tubeStats strong{font-size:16px}
+ #transferExpected{padding-inline:0}
+ .tubing .panelHead{gap:6px}
+ .tubing p{margin-top:5px}
+}
+
+/* Akses sesuai peran dan pemisahan sensor dari uji alarm. */
+.locked>aside,.locked>header,.locked>main,.locked>.skip,.locked>#toast,body:not(.locked)>#accessGate{display:none!important}
+#accessGate{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:24px 16px;background:linear-gradient(154deg,#0d2339 0%,#123854 70%,#06595b 130%)}
+.accessCard{width:min(100%,425px);min-width:0}
+.accessLogo{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:700;color:#fff;margin-bottom:23px}
+#accessForm{padding:clamp(22px,5vw,34px);border-radius:18px;background:white;box-shadow:0 22px 55px #0414254d}
+#accessForm h1{min-height:0;line-height:1.22;font-size:clamp(23px,5.5vw,27px);padding:0;margin:8px 0}
+.accessTop{font-size:11px;color:var(--teal);letter-spacing:.08em;font-weight:700}
+.accessIntro{font-size:14px;color:var(--muted);margin:10px 0 21px}
+#accessForm label{font-size:13px;font-weight:700}
+#accessInput{margin:7px 0 5px;font-size:16px;height:46px}
+#accessHint,.accessFoot{font-size:12px;color:var(--muted)}
+#accessError:empty{display:none}
+#accessSubmit{width:100%;margin:18px 0 0;min-height:45px;font-size:15px}
+.accessFoot{display:flex;align-items:center;gap:6px;margin-top:16px}
+.accessFoot .icon,#sessionBar .icon{width:16px;height:16px}
+#sessionBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-8px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--edge)}
+#sessionBar button{padding:6px 11px;font-size:12px;min-height:34px;gap:6px}
+#role{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-right:auto}
+#labTag{background:#fff3d5;color:#844700;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700}
+#sessionBar #logout{color:var(--muted);border-color:transparent;background:transparent}
+#sessionBar #logout:hover{color:var(--red);background:#ffeeef}
+#sessionBar #share,#sessionBar #toggleLab{color:var(--teal)}
+#viewerURL{font-size:16px;margin-block:14px 5px}
+@media(max-width:700px){
+ #sessionBar{gap:5px;margin-bottom:12px;padding-bottom:10px}
+ #sessionBar button{padding:6px 8px;font-size:11.5px;min-height:36px}
+ #role{font-size:11.5px}
+ #sessionBar .icon{display:none}
+ #sessionBar #share{margin-left:auto}
+ #labTag{font-size:11px}
+}
+@media(max-width:450px){
+ #sessionBar #role:has(~ #toggleLab:not([hidden])){display:none}
+ #sessionBar #share{margin-left:0}
+ #sessionBar #logout{margin-left:auto}
+}
+@media(max-width:370px){#sessionBar button{padding-inline:6px;font-size:11px}.mobileBrand b{display:none}}</style>
+  
+</head>
+<body >
+  <section id="accessGate" aria-labelledby="accessTitle">
+    <div class="accessCard">
+      <div class="accessLogo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMwRDIzMzkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzNkRCQzEiIHN0cm9rZS13aWR0aD0iMy43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02IDE2UTEzIDkgMjAgMTZUMzQgMTYiLz48cGF0aCBkPSJNNiAyNFExMyAxNyAyMCAyNFQzNCAyNCIvPjwvZz48L3N2Zz4K" width="38" height="38" alt=""> BunkerWatch</div>
+      <form id="accessForm" autocomplete="off">
+        <p class="accessTop">METERING BBM KAPAL · FT-01</p>
+        <h1 id="accessTitle">Masuk ke dashboard</h1>
+        <p class="accessIntro">Buka komentar <strong>Kode akses</strong> di editor Node-RED atau minta kode kepada operator.</p>
+        <label for="accessInput">Kode akses dashboard</label>
+        <input type="password" id="accessInput" required maxlength="256" placeholder="Masukkan kode akses" autocomplete="off" aria-describedby="accessHint" autocapitalize="none" spellcheck="false">
+        <p id="accessHint">Jangan masukkan kata sandi broker MQTT.</p>
+        <p class="formError" id="accessError" role="alert"></p>
+        <button class="primary" id="accessSubmit" type="submit">Masuk <i data-icon="arrow"></i></button>
+        <p class="accessFoot"><i data-icon="shield"></i> Kode hanya tersimpan selama sesi tab ini.</p>
+      </form>
+    </div>
+  </section>
+  <a class="skip" href="#content">Ke konten utama</a>
+  <aside>
+    <a class="brand" href="#ringkasan"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMwRDIzMzkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzNkRCQzEiIHN0cm9rZS13aWR0aD0iMy43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02IDE2UTEzIDkgMjAgMTZUMzQgMTYiLz48cGF0aCBkPSJNNiAyNFExMyAxNyAyMCAyNFQzNCAyNCIvPjwvZz48L3N2Zz4K" alt="" width="38" height="38">BunkerWatch</a>
+    <div class="navHeading">PEMANTAUAN</div>
+    <nav aria-label="Navigasi utama">
+      <a href="#ringkasan"><i data-icon="grid"></i><span>Ringkasan</span></a>
+      <a href="#flowmeter"><i data-icon="meter"></i><span>Flowmeter</span></a>
+      <a href="#tren"><i data-icon="chart"></i><span>Tren<span class="wide"> historis</span></span></a>
+      <a href="#alarm"><i data-icon="bell"></i><span>Alarm<span class="wide"> &amp; kejadian</span></span><b id="alarmCount" hidden></b></a>
+    </nav>
+    <section class="sideFoot">
+      <svg viewBox="0 0 224 132" fill="none" stroke="#86cfd2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true">
+        <g opacity=".28">
+          <path d="M18 93h131l27-14h31l-27 32H41zM37 93V71h12V53h27v15h10v25M48 52h32v-5H46v5M61 47V26m-8 9h16m-14-5h12M54 64h4m4 0h4m4 0h2M41 76h39m-31 6h11m10 0h10M27 93V64h8v29M94 93V79h17v14m6 0V79h17v14m10-4V76h14v11M95 74h65m-56 5v-5m23 5v-5m23 5v-5m22 8V69m0 0 9 3-9 4M31 101h145m10-12h6m-16 0h4"/>
+          <path d="M108 28c4 0 7 2 9 4 2-2 5-4 9-4m4 14q4 0 6 3 2-3 6-3"/>
+        </g>
+        <path opacity=".62" d="M-5 111q11-6 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0"/>
+        <path opacity=".22" d="M-5 120q11-6 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0"/>
+      </svg>
+      <div class="readonly"><i data-icon="shield"></i><div><strong>Demo lokal · FT-01</strong><small>Tanpa kendali peralatan</small></div></div>
+    </section>
+  </aside>
+  <header>
+    <div class="crumb"><i data-icon="ship"></i><span>BunkerWatch · Demo luring</span><i data-icon="chev"></i><strong id="device">FT-01</strong></div>
+    <a class="mobileBrand" href="#ringkasan"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMwRDIzMzkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzNkRCQzEiIHN0cm9rZS13aWR0aD0iMy43IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02IDE2UTEzIDkgMjAgMTZUMzQgMTYiLz48cGF0aCBkPSJNNiAyNFExMyAxNyAyMCAyNFQzNCAyNCIvPjwvZz48L3N2Zz4K" alt="" width="31" height="31"><b>BunkerWatch</b></a>
+    <div id="topState"><span class="pill muted">Memuat…</span></div>
+  </header>
+  <main id="content" tabindex="-1">
+    <div id="sessionBar">
+      <span id="role"><i data-icon="shield"></i><b id="roleName"></b></span>
+      <span id="labTag" hidden>Simulasi lokal</span>
+      <button type="button" id="share" hidden><i data-icon="copy"></i>Salin tautan baca</button>
+      <button type="button" id="toggleLab" hidden>Uji alarm</button>
+      <button type="button" id="logout">Ulangi demo</button>
+    </div>
+    <div class="title">
+      <div><h1 id="heading">Ringkasan operasi</h1><p id="subhead"></p></div>
+      <div class="tools titleTools"><label class="fluid"><span class="wide">Fluida</span><select id="fluid" aria-label="Fluida"><option value="biodiesel">Biodiesel</option><option value="water">Water</option></select></label>
+      <button type="button" class="primary" id="openDemo" hidden><i data-icon="sliders"></i><span><span class="wide">Kontrol </span>demo</span></button></div>
+    </div>
+    <div id="notice" role="alert"></div>
+    <div id="page"><div class="panel blank"><i data-icon="signal"></i><strong>Menghubungkan ke server…</strong></div></div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialogTitle">
+    <div class="panelHead"><h2 id="dialogTitle">Kontrol demo</h2><button class="iconBtn" type="button" id="closeModal" aria-label="Tutup"><i data-icon="x"></i></button></div>
+    <div id="modalBody"></div>
+    <p role="alert" class="formError" id="modalError"></p>
+  </dialog>
+  <div id="toast" hidden role="status"></div>
+  <noscript>Aktifkan JavaScript untuk menerima pembaruan data.</noscript>
+<script>
+'use strict';
+
+/* HMI Node-RED. Satu snapshot memuat nilai, status dan alarm yang sama waktunya.
+   Semua perintah operator terbatas pada konfigurasi monitor, demo dan ACK. */
+const $ = id => document.getElementById(id);
+const iconPaths = {
+  copy:'<rect x="8" y="8" height="13" width="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+  meter: '<circle cx="12" cy="12" r="9"/><path d="M12 6v1M6 12h1m10 0h1M8 8l.7.7M12 12l4-4M9 17h6"/><circle cx="12" cy="12" r="1"/>',
+  chart: '<path d="M3 3v17h18M6 14l4-5 4 3 6-7"/>',
+  bell: '<path d="M5 10a7 7 0 0114 0c0 6 2 6 2 7H3c0-1 2-1 2-7M10 20q2 3 4 0"/>',
+  signal: '<path d="M4 19v-3m5 3v-7m5 7V8m5 11V4" stroke-width="2.6"/>',
+  ship: '<path d="M5 17l-2-5 9-3 9 3-2 5M6 11V6h12v5M10 6V3h4v3m-2 3v8M2 19q2.5-2 5 0t5 0 5 0 5 0"/>',
+  shield: '<path d="M12 2l8 4v6c0 5-5 8-8 10-3-2-8-5-8-10V6zM8.5 12l2.5 2.5L16 9"/>',
+  wave: '<path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0"/>',
+  flow: '<path d="M2 7h17m-3-3 3 3-3 3M2 12h11m-9 5h18m-3-3 3 3-3 3"/>',
+  totalizer: '<path d="M4 18a9 9 0 1116 0zM12 5v1M5 12h1m12 0h1M8 8l.7.7M12 14l4-5"/><circle cx="12" cy="14" r="1.2"/>',
+  density: '<path d="M5 14c0-4 7-12 7-12s7 8 7 12a7 7 0 11-14 0zM8.5 14.5q.5 3 3 3"/>',
+  temperature: '<path d="M9 13V5a3 3 0 016 0v8a5 5 0 11-6 0zM12 8v9m6-11h2m-2 4h1"/><circle cx="12" cy="17" r="1"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  arrow: '<path d="M3 12h17m-6-6 6 6-6 6"/>',
+  sliders: '<path d="M3 6h4m5 0h9M3 12h10m5 0h3M3 18h4m5 0h9"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="9.5" cy="18" r="2.3"/>',
+  x: '<path d="M5 5l14 14M5 19L19 5"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  warning: '<path d="M10.3 4.4a2 2 0 013.4 0l8 14A1.7 1.7 0 0120.2 21H3.8a1.7 1.7 0 01-1.5-2.6zM12 10v4m0 3v.1"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5l3 3 5-5"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  down: '<path d="M3 5l7 7 4-4 7 9m0-7v7h-7"/>',
+  up: '<path d="M3 19l7-7 4 4 7-9m0 7V7h-7"/>',
+  stop: '<path d="M3 3l18 18M9 5a18 18 0 0113 4M2 9a16 16 0 014-2m-1 6a12 12 0 014-2m6 0q3 1 4 2m-11 4a6 6 0 017-1m-3 4v.1"/>',
+  refresh: '<path d="M3 10a9 9 0 0115-5l3 3m0-5v5h-5M21 14a9 9 0 01-15 5l-3-3m0 5v-5h5"/>',
+  database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0016 0V5M4 12a8 3 0 0016 0"/>'
+};
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPaths[name] + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});
+const measures = {
+  flow:        {label:'Laju alir', unit:'kg/h', digits:1, color:'#008578'},
+  totalizer:   {label:'Totalizer', unit:'kg', digits:2, color:'#2968C8'},
+  density:     {label:'Densitas', unit:'kg/m³', digits:2, color:'#7858C9'},
+  temperature: {label:'Suhu', unit:'°C', digits:2, color:'#CA7526'}
+};
+const pages = {ringkasan:'Ringkasan operasi',flowmeter:'Detail flowmeter',tren:'Tren historis',alarm:'Alarm & kejadian'};
+const sources = {simulator:'Simulator',test:'Data uji',sensor:'Sensor',replay:'Rekaman'};
+const connections = {online:['Online','normal'],stale:['Terlambat','warning'],offline:['Offline','critical']};
+const levels = {normal:'Normal',warning:'Peringatan',critical:'Kritis'};
+const eventLabels = {RESTRICTION:'Indikasi hambatan tubing',LOW:'Densitas rendah',HIGH:'Densitas tinggi',STALE:'Data terlambat',OFFLINE:'Sinyal hilang',CAL_DUE:'Kalibrasi segera jatuh tempo',CAL_EXPIRED:'Kalibrasi kedaluwarsa',CAL_MISSING:'Kalibrasi belum tercatat'};
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const fmt = (number,digits=0) => Number.isFinite(number) ? number.toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits}) : '—';
+const dateFmt = new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
+const timeFmt = new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Asia/Jakarta'});
+const date = value => value ? dateFmt.format(new Date(value)) : '—';
+const clock = value => value ? timeFmt.format(new Date(value)).replaceAll('.',':') : '—';
+const stamp = value => value ? date(value) + ' · ' + clock(value) : '—';
+const pill = (type,text,dot=true) => '<span class="pill '+type+(dot?' dot':'')+'">'+text+'</span>';
+const spec = rows => '<dl class="specs">'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+const info = text => '<div class="info">'+icon('info')+' '+text+'</div>';
+const link = (target,text) => '<a class="link" href="#'+target+'">'+text+icon('arrow')+'</a>';
+const empty = (title,message) => '<div class="empty">'+icon('check')+'<div><strong>'+title+'</strong><p>'+message+'</p></div></div>';
+let state = null, page, failed = false, filter='all', metric='density', seconds=120, showLimits=false;
+let nextPoll, pollId=0, toastTimer, lastNotice='', eventMarkup='', selectedPoint=null, plotData=null;
+const activeEvents = () => state.events.filter(e=>!e.end);
+const directMQTT = () => state.mode==='mqtt'&&state.profile==='bunker';
+const waitingMQTT = () => directMQTT()&&(!(state.mqtt_count>0)||!state.sample);
+const brokerStates = {
+  connecting:['muted','Menghubungkan','Menunggu jawaban broker.'],
+  subscribing:['muted','Mendaftar','Menunggu izin untuk membaca topik.'],
+  connected:['normal','Terhubung',''],
+  disconnected:['critical','Terputus','Sambungan terputus. Menunggu koneksi kembali.'],
+  dns:['critical','DNS gagal','Alamat broker belum dapat ditemukan. Periksa jaringan atau VPN.'],
+  network_error:['critical','Tidak terjangkau','Periksa jaringan, akses ke port broker dan status layanan.'],
+  auth_error:['critical','Login ditolak','Periksa kredensial MQTT dalam konfigurasi broker di Node-RED.'],
+  denied:['critical','Akses ditolak','Periksa izin akun untuk membaca topik ini.'],
+  protocol_error:['critical','Protokol gagal','Periksa kesesuaian protokol MQTT 5 dan port broker.'],
+  tls_error:['critical','TLS gagal','Periksa sertifikat dan konfigurasi TLS pada broker.']
+};
+const brokerInfo = () => failed?['muted','Belum diketahui','Server Node-RED tidak dapat dijangkau.']:
+  Object.hasOwn(brokerStates,state.broker)?brokerStates[state.broker]:['muted','Menunggu','Menunggu status broker.'];
+function dataStatus(){
+  if(failed)return ['Server putus','critical'];
+  if(!directMQTT())return connections[state.status];
+  if(waitingMQTT()&&!activeEvents().some(e=>e.code==='OFFLINE'))return ['Menunggu','muted'];
+  if(state.status==='online'&&state.broker!=='connected')return ['Terhenti','warning'];
+  return connections[state.status];
+}
+const signalOK = () => !failed && state.status==='online' && (!directMQTT()||(!waitingMQTT()&&state.broker==='connected'));
+const ageText = () => state.age==null ? 'Belum ada sampel' : state.age<60 ? fmt(state.age,1)+' detik lalu' : state.age<3600?fmt(state.age/60)+' menit lalu':fmt(state.age/3600,1)+' jam lalu';
+const calibration = () => state.days==null ? ['warning','Belum tercatat','Periksa sertifikat'] :
+  state.days<0 ? ['critical','Kedaluwarsa','Lewat '+fmt(-state.days)+' hari'] :
+  state.days===0 ? ['warning','Jatuh tempo','Hari ini'] :
+  [state.days<=30?'warning':'normal','Berlaku',fmt(state.days)+' hari lagi'];
+function toast(msg) {
+  $('toast').textContent=msg; $('toast').hidden=false; clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,4200);
+}
+function header() {
+  const s=state, src=sources[s.source]||'Tak diketahui', [signal,kind]=dataStatus();
+  $('topState').innerHTML='<span class="chip '+(s.source==='sensor'?(signalOK()?'normal':'muted'):'sim')+'">'+icon('database')+src+'</span>'+
+    pill(kind,signal)+'<div class="clock"><b>'+clock(s.now)+'</b> <span>WIB</span></div>';
+  $('device').textContent=s.device;
+  $('roleName').textContent=localControls?'Operator':'Hanya baca';
+  $('labTag').hidden=!lab;
+  $('toggleLab').hidden=true;
+  $('toggleLab').textContent=lab?'Kembali ke sensor':'Uji alarm';
+  $('share').hidden=!localControls||!s.viewer_key||lab;
+  $('openDemo').hidden=!lab||s.mode!=='demo'||!localControls;
+  $('openDemo').disabled=failed;
+  if(document.activeElement!==$('fluid'))$('fluid').value=s.config.fluid||'biodiesel';
+  $('fluid').disabled=failed||!localControls;
+  $('fluid').title=localControls?'Pilih profil fluida. Grafik dimulai dari sampel berikutnya.':'Profil hanya dapat diubah oleh operator.';
+  let message={
+    ringkasan:(bunker()?'Micro Motion ELITE Series · '+s.device+unitNote():'Flowmeter Coriolis '+s.device+' · '+date(s.now)),
+    flowmeter:(bunker()?'Micro Motion ELITE Series · '+s.device:'Coriolis '+s.device+' · Kesehatan dan kualitas data'),
+    tren:s.device+' · Waktu dalam WIB · Maks. 3.600 sampel terbaru',
+    alarm:s.device+' · Waktu dalam WIB · 250 kejadian terbaru dan semua alarm aktif'
+  }[page];
+  if(!s.sample&&s.config.segment)message='Menunggu sampel untuk profil '+fluidName()+'. Riwayat sebelumnya tersedia di CSV.';
+  else if(!signalOK() && page==='ringkasan') message=s.sample?'Nilai terakhir · '+stamp(s.sample.ts)+' WIB':'Menunggu data '+s.device;
+  $('subhead').textContent=message;
+  const act=activeEvents();
+  $('alarmCount').textContent=act.length; $('alarmCount').hidden=!act.length;
+  const urgent=act.find(e=>e.severity==='critical')||act.find(e=>e.code==='RESTRICTION')||act[0];
+  let n='';
+  if(failed) n=notice('critical','Server tidak terhubung','Menampilkan data terakhir. Mencoba menyambung ulang…');
+  else if(!directMQTT()&&s.status==='offline'&&!s.sample&&!act.some(e=>e.code==='OFFLINE')) n=notice('warning','Menunggu data pertama','Periksa sambungan ke sumber data.');
+  else if(urgent) n=notice(urgent.severity,eventLabels[urgent.code]+(act.length>1?' dan '+(act.length-1)+' alarm lain':''),urgent.code==='RESTRICTION'?'Laju alir turun dan densitas di luar batas. Bandingkan tren totalizer dan suhu. Penyebabnya masih perlu dikonfirmasi.':escapeHTML(urgent.message.split('. ').slice(1).join('. ')||urgent.message),page!=='alarm');
+  if(n!==lastNotice){$('notice').innerHTML=n; lastNotice=n;}
+}
+function notice(type,title,msg,go=false) {
+  return '<div class="notice '+type+'">'+icon('warning')+'<div><strong>'+title+'</strong><p>'+msg+'</p></div>'+(go?link('alarm','Lihat alarm'):'')+'</div>';
+}
+function spark(key,rows) {
+  if(rows.length<2) return 'Menunggu sampel';
+  const color=measures[key].color, values=rows.map(p=>p[key]), lo=Math.min(...values), hi=Math.max(...values);
+  const start=Date.parse(rows[0].ts), dt=Date.parse(rows.at(-1).ts)-start||1;
+  const parts=[];
+  rows.forEach((p,n)=>{
+    if(!n||p.gap||Date.parse(p.ts)-Date.parse(rows[n-1].ts)>=state.config.stale*1000) parts.push([]);
+    parts.at(-1).push([((Date.parse(p.ts)-start)*250/dt).toFixed(2),hi===lo?20:(34-28*(p[key]-lo)/(hi-lo)).toFixed(2)]);
+  });
+  const id='spark-'+key;
+  return '<svg viewBox="0 0 250 42" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".18"/><stop offset="100%" stop-color="'+color+'" stop-opacity=".025"/></linearGradient></defs>'+
+    parts.map(pts=>'<path fill="url(#'+id+')" d="M'+pts.join(' L')+' L'+pts.at(-1)[0]+' 42 H'+pts[0][0]+'Z"/><path d="M'+pts.join(' L')+'" fill="none" stroke="'+color+'" vector-effect="non-scaling-stroke" stroke-width="1.9" stroke-linejoin="round"/>').join('')+'</svg>';
+}
+function buildMetrics(){
+  return '<div class="metrics" id="metrics">'+Object.entries(measures).map(([key,m])=>
+    '<a href="#tren" data-metric="'+key+'" class="tile" aria-label="Tren '+m.label.toLowerCase()+'" style="--series:'+m.color+'"><div class="tileHead">'+m.label+'<span>'+icon(key)+'</span></div><div class="value"><span id="value-'+key+'"></span><span class="unit">'+m.unit+'</span></div><div class="spark" id="spark-'+key+'"></div></a>').join('')+'</div>';
+}
+function metrics(){
+  const s=state.sample,rows=waitingMQTT()?[]:state.history.slice(-60);
+  $('metrics').classList.toggle('stale',!signalOK());
+  document.querySelector('[data-metric="density"]').classList.toggle('alert',activeEvents().some(e=>['LOW','HIGH'].includes(e.code)));
+  for(const [key,m] of Object.entries(measures)){
+    $('value-'+key).textContent=fmt(s?.[key]*m.factor,m.digits);
+    $('spark-'+key).innerHTML=spark(key,rows);
+  }
+}
+function buildChart(large=false) {
+  const options=Object.entries(measures).map(([key,m])=>'<option value="'+key+'">'+m.label+'</option>').join('');
+  const ranges=large?'<select id="range" aria-label="Durasi grafik"><option value="60">1 menit</option><option value="120">2 menit</option><option value="300">5 menit</option><option value="900">15 menit</option><option value="3600">1 jam</option></select>':'';
+  const limit=large?'<label class="checkLabel" id="limitLabel"><input id="limits" type="checkbox">Ambang</label>':'';
+  return '<section class="panel chartPanel"><div class="panelHead"><div><h2>'+(large?'Riwayat pengukuran':'Tren pengukuran')+'</h2><p id="duration"></p></div><div class="tools"><select id="metric" aria-label="Parameter grafik">'+options+'</select>'+ranges+limit+'</div></div><div class="chartTop" id="chartTop"></div><div tabindex="0" role="img" id="plot" class="plot'+(large?' tall':'')+'"></div>'+(large?'<div class="stats" id="stats"></div>':'')+'</section>';
+}
+function buildOverview(){
+  return buildMetrics()+(directMQTT()?'<section id="mqttPanel" class="panel mqttPanel" aria-label="Penerimaan MQTT"></section>':'')+'<div class="split">'+buildChart()+
+    '<section class="panel"><div class="panelHead"><h2>Kondisi flowmeter</h2>'+link('flowmeter','Detail')+'</div><div id="health" class="healthList"></div></section></div>'+
+    '<section class="panel"><div class="panelHead"><h2>Kejadian terbaru</h2>'+link('alarm','Lihat semua')+'</div><div id="events" class="eventList"></div></section>';
+}
+function mqttPanel(){
+  const s=state, r=waitingMQTT()?null:s.sample, [level,label,reason]=brokerInfo();
+  const count=fmt(s.mqtt_count||0), rejected=s.mqtt_rejected>0?' · '+fmt(s.mqtt_rejected)+' diabaikan':'';
+  const fields=[
+    ['bunkerFlowrate',r?.flow,r?.flow_unit||s.units.flow],
+    ['bunkerTotalVolume',r?.totalizer,r?.total_unit||s.units.totalizer],
+    ['bunkerDensity',r?.raw_density,r?.density_unit||s.config.density_unit],
+    ['bunkerTemperature',r?.temperature,s.units.temperature]
+  ];
+  const caption=reason||(!r?(s.mqtt_rejected>0?'Belum ada sampel valid. Periksa format dan waktu pesan di MQTTX.':
+    'Langganan aktif. Menunggu sampel pertama untuk profil ini.'):
+    s.status==='offline'?'Broker terhubung, tetapi tidak ada sampel baru. Periksa data masuk di MQTTX.':
+    s.status==='stale'?'Data terlambat. Nilai terakhir tetap ditampilkan.':'');
+  const time=r?'<small>'+(signalOK()?'Waktu terminal':'Terminal terakhir')+' <b>'+escapeHTML(r.terminal_time)+'</b></small>':'';
+  // Tampilkan angka sumber dengan titik desimal agar mudah dibandingkan dengan JSON di MQTTX.
+  const values=fields.map(([name,value,unit])=>'<div><dt>'+name+'</dt><dd>'+
+    (Number.isFinite(value)?String(value):'—')+' <span>'+escapeHTML(unit)+'</span></dd></div>').join('');
+  $('mqttPanel').innerHTML='<div class="mqttHead"><h2>'+icon('signal')+' Broker MQTT</h2>'+
+    pill(level,label)+'<small><b>'+count+'</b> sampel sesi ini'+rejected+'</small>'+time+'</div>'+
+    (caption?'<p>'+caption+'</p>':'')+'<dl class="mqttFields'+(signalOK()?'':' historic')+'">'+values+'</dl>';
+}
+function health(){
+  const s=state,c=calibration(),[signal,kind]=dataStatus(),densityEvent=activeEvents().find(e=>['LOW','HIGH'].includes(e.code));
+  const check=s.config.units_confirmed!==false&&s.config.confirmed!==false&&signalOK()&&s.sample?.flow>=s.config.min_flow;
+  const outside=check&&(s.sample.density<s.config.low||s.sample.density>s.config.high);
+  const rows=[
+    ['signal','Koneksi data','Sampel '+ageText().replace(/^Belum ada sampel$/,'belum tersedia'),kind,failed?'Terputus':signal],
+    ['density','Densitas '+fluidName(),s.config.confirmed===false?'Batas belum dikonfirmasi':fmt(s.config.low,1)+'–'+fmt(s.config.high,1)+' kg/m³',densityEvent||outside?'warning':check?'normal':'muted',densityEvent?(densityEvent.code==='LOW'?'Rendah':'Tinggi'):outside?'Verifikasi':check?'Normal':s.sample?.flow===0?'Tanpa aliran':'Ditunda'],
+    ['calendar','Kalibrasi tahunan',s.due?date(s.due):c[2],c[0],c[1]],
+    ['chart','Variasi densitas',s.stats.count+' sampel aktif','muted',s.stats.cv_density!=null?'CV '+fmt(s.stats.cv_density,2)+'%':'—']
+  ];
+  if(s.health?.armed){
+    const [kind,status]=tubingStatus();
+    rows.push(['flow','Kondisi tubing','Pemantauan transfer',kind,status]);
+  }
+  $('health').innerHTML=rows.map(([ic,label,detail,kind,value])=>'<div class="healthItem"><div class="circle '+kind+'">'+icon(ic)+'</div><div class="text"><strong>'+label+'</strong><small>'+detail+'</small></div><b>'+(ic==='chart'?value:pill(kind,value,false))+'</b></div>').join('');
+}
+/* Waktu di sumbu grafik mengikuti penerimaan untuk MQTT bunker.
+   Tidak menghubungkan dua titik yang terpisah oleh paket hilang. */
+function parameters(){
+  const s=state;
+  for(const [key,m] of Object.entries(measures)){
+    if(s.units?.[key])m.unit=s.units[key];
+    m.factor=1;
+    m.digits=key==='flow'?1:2;
+    if(!bunker()||page==='flowmeter')continue;
+    if(key==='density'){m.unit='g/cm³';m.factor=.001;m.digits=3;}
+    if(page==='ringkasan'&&key==='flow'&&s.units.flow==='L/h'){m.unit='kL/h';m.factor=.001;m.digits=3;}
+    if(page==='ringkasan'&&key==='totalizer'&&s.units.totalizer==='L'){m.unit='kL';m.factor=.001;m.digits=3;}
+  }
+}
+const bunker = () => state.profile==='bunker';
+const unitNote = () => bunker()&&!state.config.units_confirmed?' · Satuan sementara':'';
+let localControls = false;
+const fluidName = ()=> state.config.fluid==='water'?'Water':'Biodiesel';
+function profileSummary() {
+  const s=state.sample;
+  if(!bunker()||state.mode==='demo')return '';
+  return '<section class="panel raw"><div class="panelHead"><h2>Data terminal MQTT</h2>'+pill('muted',directMQTT()&&s&&!signalOK()?'Sampel terakhir':s?.flow===0?'Tanpa aliran':s?(directMQTT()?'Ada aliran':'Rekaman tersedia'):'Menunggu')+'</div>'+
+    '<p>Waktu terminal '+escapeHTML(s?.terminal_time||'—')+' (zona belum diketahui) · Densitas asli '+escapeHTML(s?.raw_density??'—')+' '+escapeHTML(state.config.density_unit)+' · Inventori '+fmt(s?.inventory)+' '+escapeHTML(state.units.inventory||'L')+' · Status '+escapeHTML(s?.meter_status??'—')+'</p>'+
+    '<p>'+(!state.config.confirmed?'Alarm densitas dinonaktifkan hingga ambang dikonfirmasi. ':'')+(s?.flow===0?'Aliran nol. Kestabilan dan akurasi saat transfer belum dapat dinilai.':'')+'</p></section>';
+}
+function chartEvents(){
+  const plot=$('plot');
+  $('metric').value=metric;
+  $('metric').onchange=e=>{metric=e.target.value; selectedPoint=null; drawChart();};
+  if($('range')){
+    $('range').value=String(seconds);
+    $('range').onchange=e=>{seconds=Number(e.target.value);selectedPoint=null; drawChart();};
+    $('limits').checked=showLimits;
+    $('limits').onchange=e=>{showLimits=e.target.checked;drawChart();};
+  }
+  plot.onpointermove=plot.onpointerdown=e=>{
+    if(!plotData)return;
+    const x=e.clientX-plot.getBoundingClientRect().left;
+    selectedPoint=plotData.points.reduce((a,b)=>Math.abs(a.x-x)<Math.abs(b.x-x)?a:b).ts;
+    tooltip();
+  };
+  plot.onpointerleave=plot.onblur=()=>{selectedPoint=null;tooltip();};
+  plot.onkeydown=e=>{
+    if(!plotData)return;
+    if(e.key==='Escape'){selectedPoint=null;tooltip();return;}
+    if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+    e.preventDefault();
+    const p=plotData.points, idx=p.findIndex(t=>t.ts===selectedPoint);
+    selectedPoint=p[idx<0?p.length-1:Math.max(0,Math.min(p.length-1,idx+(e.key==='ArrowRight'?1:-1)))].ts;
+    tooltip();
+  };
+}
+function tooltip(){
+  if(!plotData||!$('plot'))return;
+  const point=plotData.points.find(p=>p.ts===selectedPoint);
+  const tip=$('tip'), track=$('track');
+  tip.hidden=track.hidden=!point;
+  if(!point)return;
+  const m=measures[metric];
+  tip.innerHTML='<small>'+clock(point.ts)+' WIB</small><b>'+fmt(point.v,m.digits)+' '+m.unit+'</b>';
+  tip.style.left=Math.max(0,point.x+tip.offsetWidth+15>plotData.w?point.x-tip.offsetWidth-10:point.x+10)+'px';
+  track.style.left=point.x+'px';
+  track.firstChild.style.top=point.y-14+'px';
+}
+function historyRows(){
+  if(page==='ringkasan'&&waitingMQTT())return [];
+  const end=Date.parse(state.history.at(-1)?.ts);
+  return state.history.filter(s=>Date.parse(s.ts)>=end-(page==='tren'?seconds:120)*1000);
+}
+function drawChart(){
+  const plot=$('plot');if(!plot)return;
+  const rows=historyRows(), m=measures[metric], big=page==='tren';
+  const canLimits=metric==='density'&&state.config.confirmed!==false;
+  const limits=big&&canLimits&&showLimits?[state.config.low*m.factor,state.config.high*m.factor]:[];
+  if(big)$('limitLabel').hidden=!canLimits;
+  const duration=big?seconds:120;
+  $('duration').textContent='Jendela '+(duration===3600?'1 jam':duration/60+' menit')+' · '+rows.length+' sampel';
+  $('chartTop').innerHTML='<div class="tools"><span class="legendDot" style="color:'+m.color+'"></span>'+m.label+' ('+m.unit+')</div><span>'+(signalOK()?'Terbaru':'Terakhir')+' · '+clock(rows.at(-1)?.ts)+' WIB</span>';
+  const values=rows.map(r=>r[metric]*m.factor);
+  if(big){
+    const summary=rows.length?[Math.min(...values),values.reduce((a,b)=>a+b,0)/values.length,Math.max(...values)]:[null,null,null];
+    $('stats').innerHTML=['Minimum','Rata-rata','Maksimum'].map((label,i)=>'<div class="stat"><small>'+label+'</small><div class="figure">'+fmt(summary[i],m.digits)+' <span class="unit">'+m.unit+'</span></div></div>').join('');
+  }
+  if(!rows.length){plot.innerHTML='<div class="blank">Menunggu sampel pertama</div>';plotData=null;return;}
+  const w=plot.clientWidth,h=plot.clientHeight;
+  let lo=Math.min(...values,...limits),hi=Math.max(...values,...limits);
+  // Pilih langkah 1, 2, 2.5, 5, 10 agar skala mudah dibaca.
+  const span=hi-lo||Math.max(Math.abs(hi)*0.005,4*10**(-m.digits));
+  const pow=10**Math.floor(Math.log10(span/4));
+  const step=[1,2,2.5,5,10].find(n=>n*pow>=span/4)*pow;
+  const decimals=Math.max(0,-Math.floor(Math.log10(step))+(Math.abs(step/pow-2.5)<1e-7?1:0));
+  let ymin=Math.floor((lo-span*.06)/step)*step, ymax=Math.ceil((hi+span*.06)/step)*step;
+  if(lo===hi){ymin=Math.floor((lo-span*.5)/step)*step;ymax=Math.ceil((hi+span*.5)/step)*step;}
+  if(ymin===ymax)ymax=ymin+step;
+  const left=Math.max(fmt(ymin,decimals).length,fmt(ymax,decimals).length)*7.2+11, right=w-10, bottom=h-27, top=10;
+  const start=Date.parse(rows[0].ts),end=Date.parse(rows.at(-1).ts);
+  const px=t=>left+(right-left)*(end===start?.5:(t-start)/(end-start));
+  const py=v=>top+(bottom-top)*(ymax-v)/(ymax-ymin);
+  const points=[],parts=[];
+  rows.forEach((r,i)=>{
+    const t=Date.parse(r.ts),x=px(t),y=py(r[metric]*m.factor);
+    if(!i||r.gap||t-Date.parse(rows[i-1].ts)>=state.config.stale*1000) parts.push([]);
+    parts.at(-1).push([x.toFixed(2),y.toFixed(2)]);
+    points.push({x,y,ts:r.ts,v:r[metric]*m.factor});
+  });
+  const color=m.color;
+  let svg='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".20"/><stop offset="100%" stop-color="'+color+'" stop-opacity=".015"/></linearGradient></defs>';
+  for(let n=0;n<=Math.round((ymax-ymin)/step)&&n<=12;n++){
+    const y=py(ymin+step*n);
+    svg+='<path d="M'+left+' '+y+'H'+right+'" stroke="#dfe7ed" stroke-dasharray="4 4"/><text x="'+(left-11)+'" y="'+(y+4)+'" font-size="11" text-anchor="end" fill="#617589">'+fmt(ymin+step*n,decimals)+'</text>';
+  }
+  const ticks=Math.min(Math.max(2,Math.floor((right-left)/90)+1),Math.max(1,Math.floor((end-start)/1000)+1),7);
+  for(let n=0;n<ticks;n++){
+    const t=start+(end-start)*n/Math.max(1,ticks-1),x=px(t);
+    svg+='<text x="'+Math.max(30,Math.min(w-26,x))+'" y="'+(h-4)+'" text-anchor="middle" font-size="11" fill="#617589">'+clock(t)+'</text>';
+  }
+  for(const path of parts){
+    if(path.length===1){svg+='<circle cx="'+path[0][0]+'" cy="'+path[0][1]+'" r="3" fill="'+color+'"/>';continue;}
+    const d='M'+path.join(' L');
+    svg+='<path d="'+d+' V'+bottom+' H'+path[0][0]+'Z" fill="url(#area)"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  if(points.length<15) for(const p of points) svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="3.8" stroke="white" stroke-width="1.5" fill="'+color+'"/>';
+  for(const v of limits) svg+='<path d="M'+left+' '+py(v)+'H'+right+'" stroke="#af6503" stroke-width="1.4" stroke-dasharray="5 4"/><text x="'+(right-3)+'" y="'+(py(v)-5)+'" text-anchor="end" font-size="11" fill="#945001">'+fmt(v,m.digits)+'</text>';
+  const last=points.at(-1);
+  svg+='<circle cx="'+last.x+'" cy="'+last.y+'" r="7" fill="'+color+'" fill-opacity=".14"/><circle cx="'+last.x+'" cy="'+last.y+'" r="4" fill="'+color+'" stroke="white" stroke-width="1.5"/></svg>';
+  plot.innerHTML=svg+'<div class="tracker" id="track" hidden style="--series:'+color+'"><b></b></div><div class="tooltip" id="tip" hidden></div>';
+  plot.setAttribute('aria-label',m.label+', '+rows.length+' sampel, terakhir '+fmt(last.v,m.digits)+' '+m.unit+'. Gunakan panah kiri atau kanan untuk menelusuri data.');
+  plotData={points,w}; tooltip();
+}
+function events(){
+  const overview=page==='ringkasan';
+  const rows=overview?state.events.slice(0,2):state.events.filter(e=>filter==='all'||(filter==='active'?!e.end:!e.ack));
+  if(!overview){
+    $('allCount').textContent=state.events.length;$('activeCount').textContent=activeEvents().length;$('pendingCount').textContent=state.events.filter(e=>!e.ack).length;
+    document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter===filter));
+  }
+  let html=rows.map(e=>{
+    const title=eventLabels[e.code]||escapeHTML(e.code),by=escapeHTML(e.by);
+    const closed=/evaluasi dihentikan/i.test(e.message)?' · Evaluasi berakhir ':' · Pulih ';
+    return '<div class="alarmRow"><div class="alarmText"><div class="alarmIcon '+(e.end?'muted':e.severity)+'">'+icon(e.end?'check':'warning')+'</div><div><strong>'+title+'</strong>'+
+      (overview?'':'<p>'+escapeHTML(e.message)+'</p>')+'<small>'+stamp(e.start)+(e.end?closed+stamp(e.end):' · Aktif')+'</small></div></div><div class="alarmActions">'+
+      pill(e.severity,levels[e.severity],false)+(e.ack?'<small>ACK '+by+(overview?'':' · '+stamp(e.ack))+'</small>':'<button data-ack="'+Number(e.id)+'" '+(failed||!localControls?'disabled title="Pengakuan alarm memerlukan akses operator dan koneksi aktif"':'')+'>Akui</button>')+'</div></div>';
+  }).join('');
+  if(!html)html=empty(filter==='active'&&!overview?'Tidak ada alarm aktif':filter==='pending'&&!overview?'Semua alarm sudah diakui':'Belum ada kejadian','Alarm dan pemulihan akan tercatat otomatis.');
+  if(eventMarkup!==html){$('events').innerHTML=html;eventMarkup=html;}
+}
+function buildAlarms(){
+  return '<div class="alarmSummary">'+[['all','Semua'],['active','Aktif'],['pending','Belum diakui']].map(([key,label])=>'<button data-filter="'+key+'">'+label+'<b id="'+key+'Count"></b></button>').join('')+'</div>'+
+    '<section class="panel"><div class="panelHead"><div><h2>Log alarm</h2><p>Pengakuan (ACK) mencatat siapa yang memeriksa alarm. Status pulih mengikuti data.</p></div></div><div class="eventList" id="events"></div></section>';
+}
+function buildHistory(){
+  return buildChart(true)+'<section class="panel"><div class="panelHead"><div><h2>Sampel terbaru</h2><p id="tableNote"></p></div><button class="btn" id="downloadCsv" type="button">'+icon('download')+'CSV<span class="wide"> lengkap</span></button></div><div class="tableWrap" id="samples"></div></section>';
+}
+function historyTable(){
+  $('tableNote').textContent=Math.min(8,historyRows().length)+' sampel terakhir · '+sources[state.source]+unitNote();
+  $('samples').innerHTML='<table><thead><tr><th>Waktu WIB</th><th>Urutan</th>'+Object.values(measures).map(m=>'<th>'+m.label+' ('+m.unit+')</th>').join('')+'</tr></thead><tbody>'+historyRows().slice(-8).reverse().map(s=>'<tr><td>'+stamp(s.ts)+'</td><td>'+fmt(s.seq)+'</td>'+Object.entries(measures).map(([k,m])=>'<td>'+fmt(s[k]*m.factor,m.digits)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function tubingStatus(){
+  const h=state.health;
+  if(!h?.armed)return ['muted','Nonaktif'];
+  if(h.active)return ['warning','Perlu diperiksa'];
+  if(!signalOK())return ['muted','Tertunda'];
+  return ({
+    waiting:['muted','Menunggu aliran'],
+    learning:['sim','Menyusun acuan'],
+    monitoring:['normal','Memantau'],
+    suspect:['warning','Verifikasi'],
+    warning:['warning','Perlu diperiksa'],
+    paused:['muted','Tertunda']
+  })[h.status]||['muted','Menunggu'];
+}
+function buildTubing(){
+  return '<section class="panel tubing" id="tubing"><div class="panelHead"><div class="tools"><h2>Kondisi tubing</h2><span id="tubeStatus"></span></div>'+
+    '<button type="button" id="transferExpected" role="switch" aria-checked="false" aria-describedby="tubeHint"><span class="switchRail"></span>Transfer diharapkan</button></div>'+
+    '<p id="tubeHint"></p><div id="tubeData"></div></section>';
+}
+function tubing(){
+  const s=state, h=s.health;
+  $('tubing').hidden=!h;
+  if(!h)return;
+  const [kind,label]=tubingStatus();
+  $('tubeStatus').innerHTML=pill(kind,label);
+  const control=$('transferExpected');
+  control.setAttribute('aria-checked',String(h.armed));
+  const unavailable=!localControls?'Pengaturan memerlukan akun operator.':
+    failed?'Sambungkan kembali server untuk mengatur pemantauan.':
+    h.armed?'':!s.config.confirmed||!s.config.units_confirmed?'Konfirmasi satuan dan ambang densitas di bagian kalibrasi untuk mengaktifkan pemantauan.':
+    !signalOK()||!s.sample?'Tunggu sampai data aliran tersedia.':'';
+  control.disabled=!!unavailable;
+  control.title=unavailable||'Hanya mengatur analisis data. Tidak mengendalikan pompa atau katup.';
+  const hint=h.armed?'Matikan saat transfer selesai. Sakelar ini hanya mengatur analisis data.':
+    'Aktifkan saat transfer berlangsung. Median dari 10 sampel aliran normal menjadi acuan.';
+  $('tubeHint').textContent=unavailable||hint;
+  if(!h.armed){$('tubeData').innerHTML='';return;}
+  const unit=escapeHTML(s.units.flow);
+  const value=v=>Number.isFinite(v)?fmt(v,1)+' <span class="unit">'+unit+'</span>':'—';
+  const items=[
+    [signalOK()?'Laju alir':'Aliran terakhir',value(s.sample?.flow)],
+    ['Median 10 sampel',value(h.baseline)],
+    ['Batas 70% acuan',value(h.low_flow)],
+    [h.baseline==null?'Sampel acuan':h.recovery?'Sampel pemulihan':'Sampel abnormal',h.baseline==null?Math.min(h.learning||0,10)+' / 10':Math.min(h.recovery||h.streak||0,3)+' / 3']
+  ];
+  const rule='Peringatan muncul setelah 3 sampel aktif berurutan dengan aliran ≤ 70% acuan dan densitas di luar batas. ';
+  const note=!signalOK()||h.status==='paused'?'Evaluasi tertunda saat aliran berhenti atau data tidak mutakhir. ':
+    h.recovery?'Menunggu 3 sampel normal berurutan untuk pemulihan. ':'';
+  $('tubeData').innerHTML='<div class="tubeStats">'+items.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+
+    '</div><p>'+note+rule+'Data ini belum cukup untuk memastikan sumbatan pada tabung ukur.</p>';
+}
+function detail(){
+  tubing();
+  const s=state,t=s.stats,r=s.sample,c=calibration(),cfg=s.config;
+  const disabled=cfg.confirmed===false;
+  const b=bunker(),m=measures,unit=m.totalizer.unit;
+  const connected=dataStatus();
+  const active=signalOK()&&r?.flow>=cfg.min_flow;
+  const sourceRows=[['Identitas',escapeHTML(s.device)],['Sumber',sources[s.source]+' · '+escapeHTML(s.mode.toUpperCase())],['Sampel terakhir',stamp(r?.ts)+' WIB'],[b?'Urutan server':'Urutan paket',fmt(r?.seq)],['Paket hilang (urutan)',fmt(t.loss)],['Latensi sumber',Number.isFinite(t.latency_ms)?fmt(t.latency_ms,1)+' ms':'—']];
+  const reading=(key,digits=2)=>r?fmt(r[key],digits)+' '+escapeHTML(s.units[key]):'—';
+  sourceRows.splice(3,0,['Laju alir / totalizer',reading('flow',1)+' · '+reading('totalizer')],
+    ['Densitas / suhu',b&&r?fmt(r.density/1000,3)+' g/cm³ · '+reading('temperature'):reading('density')+' · '+reading('temperature')]);
+  const archive={disimpan:['normal','Disimpan'],memori:['muted','Hanya di memori'],menunggu:['warning','Menunggu'],gagal:['critical','Gagal']};
+  sourceRows.splice(2,0,['Arsip data',pill(...(archive[s.storage]||['muted','Belum diketahui']))]);
+  if(s.mode==='mqtt')sourceRows.push(['Broker MQTT',directMQTT()?brokerInfo()[1]:escapeHTML(s.broker||'—')]);
+  if(directMQTT())sourceRows.push(['Sampel sesi ini',fmt(s.mqtt_count||0)]);
+  else if(s.mode==='replay')sourceRows.push(['Jam klien MQTTX',escapeHTML(r?.client_time||'—')]);
+  const configRows=[['Kalibrasi terakhir',date(cfg.calibration)],['Berlaku sampai',date(s.due)],['Sisa waktu',c[2]],['Densitas minimum / maksimum',disabled?'Belum dikonfirmasi':fmt(cfg.low,1)+' / '+fmt(cfg.high,1)+' kg/m³'],['Aliran minimum',fmt(cfg.min_flow,1)+' '+m.flow.unit],['Sampel berurutan',fmt(cfg.consecutive)],['Terlambat / offline',fmt(cfg.stale,1)+' / '+fmt(cfg.offline,1)+' detik']];
+  const sd=(key,label)=>[[label+' rata-rata',fmt(t['mean_'+key],2)+' '+m[key].unit],['Simpangan baku',fmt(t['sd_'+key],3)+' '+m[key].unit],['Koefisien variasi',fmt(t['cv_'+key],3)+'%']];
+  const statsRows=active?[...sd('flow','Aliran'),...sd('density','Densitas')]:[['Sampel aktif','—'],['Koefisien variasi','—']];
+  const volume=b?t.volume_delta:t.mass_delta;
+  const balanceRows=[['Perubahan totalizer',fmt(volume,3)+' '+unit],['Integral laju alir',fmt(t.integrated,3)+' '+unit],['Selisih relatif',fmt(t.balance_pct,3)+'%']];
+  $('identity').innerHTML='<div class="panelHead"><h2>Identitas dan koneksi</h2>'+pill(connected[1],connected[0])+'</div>'+spec(sourceRows)+info(b?'Waktu grafik mengikuti penerimaan server. Nomor urut asli dan zona waktu terminal tidak tersedia. Kehilangan paket dan latensi sumber belum bisa dihitung.':'Waktu sampel mengikuti jam sumber pada mode sensor. Jam sumber dan server harus sinkron untuk menafsirkan latensi.');
+  $('calibration').innerHTML='<div class="panelHead"><h2>Kalibrasi &amp; ambang</h2>'+pill(c[0],c[1])+'</div>'+spec(configRows)+'<p class="hint">Peringatan sejak 30 hari sebelum jatuh tempo. Status kritis mulai hari berikutnya setelah masa berlaku habis.</p>';
+  $('stability').innerHTML='<div class="panelHead"><h2>Kestabilan pembacaan</h2>'+pill('muted',t.count+' sampel',false)+'</div>'+spec(statsRows)+info(active?'CV = simpangan baku populasi ÷ rata-rata × 100%. Perhitungan memakai maksimal 60 sampel aktif berurutan. Variasi rendah menunjukkan pembacaan lebih stabil.':'Evaluasi ditunda hingga aliran aktif dan data kembali tersedia.');
+  $('balance').innerHTML='<div class="panelHead"><h2>Konsistensi totalizer</h2></div>'+spec(balanceRows)+info('Konsistensi internal belum membuktikan akurasi meter. Bandingkan hasil transfer dengan standar acuan tertelusur untuk menilai galat ukur.');
+}
+function build(){
+  eventMarkup='';selectedPoint=null;plotData=null;
+  const templates={
+    ringkasan:buildOverview,alarm:buildAlarms,tren:buildHistory,
+    flowmeter:()=>buildTubing()+'<div class="equal"><section class="panel" id="identity"></section><section class="panel"><div id="calibration"></div><div class="tools"><button data-config>'+icon('sliders')+'Atur pemantauan</button>'+(bunker()?'<button data-units>Satuan sumber</button>':'')+'</div></section><section class="panel" id="stability"></section><section class="panel" id="balance"></section></div>'
+  };
+  $('page').innerHTML=(bunker()&&page==='flowmeter'?'<div id="raw"></div>':'')+templates[page]()+(bunker()&&!directMQTT()&&page==='ringkasan'?'<div id="raw"></div>':'');
+  if($('plot'))chartEvents();
+  if(!localControls)document.querySelectorAll('[data-config],[data-units]').forEach(b=>b.hidden=true);
+}
+function render(){
+  header();
+  if($('raw'))$('raw').innerHTML=profileSummary();
+  if($('mqttPanel'))mqttPanel();
+  if(page==='ringkasan'){metrics();health();}
+  if(page==='tren')historyTable();
+  if(page==='flowmeter')detail();
+  if($('events'))events();
+  if($('plot'))drawChart();
+}
+function route(){
+  if(location.hash==='#content')return;
+  page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'ringkasan';
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  $('heading').textContent=pages[page];document.title=pages[page]+' | BunkerWatch';
+  if(state){parameters();build();render();}
+  window.scrollTo(0,0);
+  if(page==='tren')poll();
+}
+const basePath=location.pathname.replace(/\/+$/,'');
+const lab=true;
+const storeName='bw:akses:'+basePath;
+let accessKey='demo',session=0;
+function remember(value){}
+function startSession(){route();poll();}
+function lockFromCache(){}
+// Interaksi terbatas pada variabel lokal di tab ini.
+const localModel = (()=>{
+// FT-01 • Runtime mandiri, node bawaan Node-RED. Satu tab untuk satu meter.
+// Tidak ada instruksi kendali, publikasi, HTTP keluar, atau pustaka tambahan.
+const structuredClone = value => JSON.parse(JSON.stringify(value));
+const DAY = 86400000;
+const ISO = ms => new Date(ms).toISOString();
+const dayWIB = ms => ISO(ms + 7 * 3600000).slice(0, 10);
+const fields = {
+  flow_unit: ['L/h', 'L/min', 'm³/h'],
+  total_unit: ['L', 'm³'],
+  density_unit: ['g/cm³', 'kg/L', 'kg/m³']
+};
+const source = { mqtt: 'sensor', demo: 'simulator', replay: 'replay' };
+const alarms = {
+  LOW: ['warning', 'Densitas rendah. Periksa kemungkinan udara terikut dan kondisi proses.'],
+  HIGH: ['warning', 'Densitas tinggi. Periksa kemungkinan masuknya air, jenis BBM dan suhu.'],
+  RESTRICTION: ['warning', 'Periksa tabung ukur dan kondisi proses. Indikasi hambatan, belum terkonfirmasi.'],
+  STALE: ['warning', 'Data terlambat. Nilai terakhir belum diperbarui.'],
+  OFFLINE: ['critical', 'Sinyal hilang. Periksa koneksi meter dan gateway.'],
+  CAL_DUE: ['warning', 'Batas kalibrasi tahunan tinggal 30 hari atau kurang.'],
+  CAL_EXPIRED: ['critical', 'Kalibrasi kedaluwarsa. Periksa sertifikat dan jadwalkan kalibrasi.']
+};
+const columns = ['seq','device','ts','received','terminal_time','source','scenario','fluid',
+  'flow','flow_unit','totalizer','total_unit','raw_density','density_unit','density','temperature',
+  'inventory','meter_status','client_time','segment'];
+
+function requireValid(ok, text) { if (!ok) throw new Error(text); }
+
+function defaults(mode) {
+  const confirmed = mode === 'demo';
+  const fluids = {biodiesel: {low:820,high:860,confirmed}, water: {low:990,high:1010,confirmed}};
+  return {fluids,fluid:'biodiesel',...fluids.biodiesel,stale:6,offline:16,min_flow:1,consecutive:3,
+    calibration:'2026-03-01',segment:0,transfer_expected:false,
+    flow_unit:'L/h',total_unit:'L',density_unit:'g/cm³',units_confirmed:true};
+}
+
+function number(v) {
+  if (typeof v === 'string' && /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v.trim())) v = Number(v);
+  requireValid(Number.isFinite(v) && Math.abs(v) <= 1e15, 'Periksa nilai numerik.');
+  return v;
+}
+
+function validDay(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(s)) return false;
+  const ts = Date.parse(s + 'T00:00:00Z');
+  return Number.isFinite(ts) && ISO(ts).slice(0,10) === s;
+}
+
+function calendar(calibration, now) {
+  const anniversary = String(Number(calibration.slice(0,4)) + 1).padStart(4,'0') + calibration.slice(4);
+  const due = validDay(anniversary) ? anniversary : anniversary.slice(0,8) + '28';
+  return {due,days:(Date.parse(due) - Date.parse(dayWIB(now))) / DAY};
+}
+
+// Hanya selisih waktu terminal digunakan untuk integral. Jam server menentukan kesegaran.
+function terminalMs(stamp) {
+  requireValid(typeof stamp === 'string' && /^\d{4}-\d\d-\d\d [0-2]\d:[0-5]\d:[0-5]\d$/.test(stamp)
+    && stamp.slice(11,13) < '24' && validDay(stamp.slice(0,10)), 'Waktu terminal tidak valid.');
+  return Date.parse(stamp.replace(' ','T') + 'Z');
+}
+
+function normalize(data,cfg) {
+  requireValid(data && data._groupName === 'Flowmeter', 'Grup data tidak sesuai.');
+  terminalMs(data._terminalTime);
+  const raw_density = number(data.bunkerDensity);
+  const density = raw_density * (cfg.density_unit === 'kg/m³' ? 1 : 1000);
+  const flow = number(data.bunkerFlowrate), totalizer = number(data.bunkerTotalVolume);
+  const temperature = number(data.bunkerTemperature);
+  requireValid(density > 0 && totalizer >= 0 && temperature >= -273.15,'Pembacaan di luar batas fisik.');
+  return {terminal_time:data._terminalTime,flow,totalizer,density,raw_density,temperature,
+    inventory:data.bunkerTotalInventory == null ? null : number(data.bunkerTotalInventory),
+    meter_status:data.status == null ? null : number(data.status)};
+}
+
+function discontinuity(a,b,cfg) {
+  return !a || a.segment !== b.segment || b.totalizer < a.totalizer ||
+    terminalMs(b.terminal_time)-terminalMs(a.terminal_time) >= cfg.stale*1000 ||
+    Date.parse(b.ts)-Date.parse(a.ts) >= cfg.stale*1000;
+}
+
+// Jendela 60 titik aktif seprofil. CV populasi dan selisih totalizer merupakan uji konsistensi.
+function statsFor(desc,cfg) {
+  const rows = [];
+  for (const row of desc.slice(0,60)) {
+    if (row.flow < cfg.min_flow || (rows.length && discontinuity(row,rows[rows.length-1],cfg))) break;
+    rows.push(row);
+  }
+  rows.reverse();
+  const count = rows.length;
+  const out = {count,mass_delta:null,volume_delta:null,integrated:null,balance_pct:null,
+    loss:null,latency_ms:null};
+  for (const key of ['flow','density']) {
+    const mean = count ? rows.reduce((a,r)=>a+r[key],0)/count : null;
+    const sd = count>1 ? Math.sqrt(rows.reduce((a,r)=>a+(r[key]-mean)**2,0)/count) : null;
+    out['mean_'+key]=mean;
+    out['sd_'+key]=sd;
+    out['cv_'+key]=sd!==null && mean ? 100*sd/mean : null;
+  }
+  if (count > 1) {
+    const toLs = {'L/min':1/60,'L/h':1/3600,'m³/h':1000/3600}[cfg.flow_unit];
+    const scale = toLs / (cfg.total_unit==='m³' ? 1000 : 1);
+    out.integrated = 0;
+    for (let i=1; i<count; i++) {
+      const a=rows[i-1], b=rows[i];
+      const dt=(terminalMs(b.terminal_time)-terminalMs(a.terminal_time))/1000;
+      out.integrated += (a.flow+b.flow)/2 * dt * scale;
+    }
+    out.volume_delta=rows[rows.length-1].totalizer-rows[0].totalizer;
+    if (out.integrated>0) out.balance_pct=100*(out.volume_delta-out.integrated)/out.integrated;
+  }
+  return out;
+}
+
+class Meter {
+
+  constructor(mode, saved) {
+    this.mode=mode;
+    this.clock=Date.now;
+    this.started=Date.now();
+    this.source=source[mode];
+    this.broker=mode==='mqtt'?'connecting':null;
+    this.scenario=mode==='demo'?'normal':mode;
+    this.mqtt_count=0; this.mqtt_rejected=0;
+    this.rows=[]; this.events=[]; this.audits=[];this.nextId=1;
+    this.cfg=defaults(mode);this.last=null;this.active=new Map();
+    if(saved){
+      Object.assign(this,saved);
+      this.active=new Map(this.events.filter(e=>!e.end).map(e=>[e.code,e.id]));
+      this.last=this.rows[this.rows.length-1]||null;
+    }
+    this.dirty=false;this.target=null;this.streak=0;
+    this.disarm('sesi dimulai ulang',this.started);this.tick();
+  }
+  audit(action,detail,now=this.clock()){
+    this.audits.push({ts:ISO(now),action,detail:structuredClone(detail)});
+    if(this.audits.length>100)this.audits.shift();
+    this.dirty=true;
+  }
+  recentRows(limit){
+    const data=[];
+    for(let i=this.rows.length-1;i>=0&&data.length<limit;i--){
+      if(this.rows[i].segment!==this.cfg.segment)break;
+      data.push(this.rows[i]);
+    }
+    return data;
+  }
+  save(){this.dirty=true;}
+  atomic(fn){return fn();}
+  alarm(code,on,now,reason='') {
+    const id=this.active.get(code);
+    if (on && !id) {
+      const severity=alarms[code][0];
+      let message=alarms[code][1];
+      if (code==='HIGH' && this.cfg.fluid==='water') message='Densitas tinggi. Periksa suhu dan zat terlarut.';
+      if (code==='HIGH' || code==='LOW') message+=' ['+(this.cfg.fluid==='water'?'Water':'Biodiesel')+']';
+
+      const next=this.nextId++;
+      this.events.push({id:next,code,severity,message,start:ISO(now),end:null,ack:null,by:null});
+      this.active.set(code,next);
+      while(this.events.length>250){
+        const j=this.events.findIndex(e=>e.end);
+        if(j<0)break;
+        this.events.splice(j,1);
+      }
+      this.dirty=true;
+    } else if(!on && id){
+      const ev=this.events.find(e=>e.id===id);
+      if(ev){
+        ev.end=ISO(now);
+        if(reason)ev.message+=' Evaluasi dihentikan karena '+reason+'.';
+      }
+      this.active.delete(code);this.dirty=true;
+    }
+  }
+  interrupt() {
+    this.restricted=0;
+    this.recovery=0;
+    if (!this.active.has('RESTRICTION')) {
+      this.reference=[];
+      this.baseline=null;
+    }
+  }
+
+  disarm(reason,now) {
+    this.cfg.transfer_expected=false;
+    this.alarm('RESTRICTION',false,now,reason);
+    this.interrupt();
+  }
+
+  observe(now) {
+    const previousSession=this.mode==='mqtt' && this.mqtt_count===0;
+    const age=this.last && !previousSession ? Math.max(0,(now-Date.parse(this.last.ts))/1000) : null;
+    const status=age===null || age>=this.cfg.offline ? 'offline' : age>=this.cfg.stale ? 'stale' : 'online';
+    return {age,status,...calendar(this.cfg.calibration,now)};
+  }
+
+  tick(now=this.clock()) {
+    const obs=this.observe(now);
+    const {age,status,days}=obs;
+    this.alarm('STALE',status==='stale',now);
+    this.alarm('OFFLINE',status==='offline' && (age!==null || this.active.has('OFFLINE') ||
+      now-this.started>=this.cfg.offline*1000),now);
+    if (status!=='online') {
+      this.target=null;
+      this.streak=0;
+      this.interrupt();
+    }
+    this.alarm('CAL_DUE',days>=0 && days<=30,now);
+    this.alarm('CAL_EXPIRED',days<0,now);
+    return obs;
+  }
+
+  checkProcess(row,now) {
+    const c=this.cfg;
+    if (row.flow<c.min_flow || !c.confirmed || !c.units_confirmed) {
+      this.streak=0;
+      this.interrupt();
+      return;
+    }
+    const code=row.density<c.low?'LOW':row.density>c.high?'HIGH':'OK';
+    this.streak=code===this.target?this.streak+1:1;
+    this.target=code;
+    if (this.streak>=c.consecutive) {
+      for (const name of ['LOW','HIGH']) this.alarm(name,name===code,now);
+    }
+    if (c.transfer_expected) this.checkTubing(row,code==='OK',now);
+  }
+
+  checkTubing(row,normal,now) {
+    if (this.baseline===null) {
+      if (normal) this.reference.push(row.flow);
+      else this.reference=[];
+      if (this.reference.length===10) {
+        const rates=[...this.reference].sort((a,b)=>a-b);
+        this.baseline=(rates[4]+rates[5])/2;
+        this.audit('reference',{median:this.baseline,unit:this.cfg.flow_unit,
+          fluid:this.cfg.fluid,seq:row.seq},now);
+      }
+      return;
+    }
+    const slow=row.flow<=0.70*this.baseline;
+    this.restricted=slow && !normal ? Math.min(3,this.restricted+1) : 0;
+    this.recovery=this.active.has('RESTRICTION') && !slow && normal ? this.recovery+1 : 0;
+    if (this.restricted===3) this.alarm('RESTRICTION',true,now);
+    if (this.recovery===3) {
+      this.alarm('RESTRICTION',false,now);
+      this.recovery=0;
+    }
+  }
+
+  health(status) {
+    const armed=this.cfg.transfer_expected, active=this.active.has('RESTRICTION');
+    const paused=status!=='online' || !this.last || this.last.flow<this.cfg.min_flow;
+    return {armed,active,baseline:this.baseline,low_flow:this.baseline===null?null:0.70*this.baseline,
+      learning:this.reference.length,streak:this.restricted,recovery:this.recovery,
+      status:!armed?'off':paused?'paused':active?'warning':this.restricted?'suspect':
+        this.baseline!==null?'monitoring':this.reference.length?'learning':'waiting'};
+  }
+
+  ingest(raw,receivedMs=this.clock(),clientTime=null) {
+    let values;
+    try {
+      values=normalize(raw,this.cfg);
+      requireValid(!this.last || values.terminal_time>this.last.terminal_time,
+        'Waktu terminal duplikat atau mundur.');
+    } catch (err) {
+      if (this.mode==='mqtt') this.mqtt_rejected++;
+      throw err;
+    }
+    const now=receivedMs;
+    const c=this.cfg, ts=ISO(now);
+    const row={seq:(this.last?.seq||0)+1,device:'FT-01',ts,received:ts,source:this.source,
+      scenario:this.scenario,fluid:c.fluid,flow_unit:c.flow_unit,total_unit:c.total_unit,
+      density_unit:c.density_unit,segment:c.segment,...values,
+      client_time:this.mode==='replay' && typeof clientTime==='string' &&
+        /^\d\d:\d\d:\d\d[.]\d{3}$/.test(clientTime) ? clientTime : null};
+    return this.atomic(()=>{
+      if (discontinuity(this.last,row,c)) {
+        this.interrupt();
+        this.streak=0;
+      }
+      this.rows.push(row);
+      if(this.rows.length>3600)this.rows.shift();
+      this.last=row;
+      if (this.mode==='mqtt') this.mqtt_count++;
+      this.tick(now);
+      this.checkProcess(row,now);
+      return {...row};
+    });
+  }
+
+  configure(values) {
+    requireValid(values && typeof values==='object' && !Array.isArray(values),'Parameter harus berupa objek.');
+    const keys=Object.keys(values);
+    const now=this.clock();
+    if (keys.includes('transfer_expected')) {
+      const enable=values.transfer_expected;
+      requireValid(keys.length===1 && typeof enable==='boolean','Atur transfer secara terpisah.');
+      if (enable) {
+        requireValid(this.cfg.confirmed && this.cfg.units_confirmed && this.observe(now).status==='online' &&
+          this.last?.segment===this.cfg.segment,'Konfirmasi ambang dan satuan ketika data sedang aktif.');
+      }
+      return this.atomic(()=>{
+        if (enable) this.cfg.transfer_expected=true;
+        else {
+          this.disarm('operator mengakhiri pemantauan transfer',now);
+          if (this.scenario==='restriction') this.scenario='normal';
+        }
+        this.audit('transfer_expected',enable,now);
+      });
+    }
+    const units=Object.keys(fields);
+    const allowed=['fluid','calibration','low','high','min_flow','consecutive','stale','offline',...units];
+    requireValid(keys.length && keys.every(k=>allowed.includes(k)),'Parameter tidak dikenal.');
+    requireValid(!keys.some(k=>units.includes(k)) || units.every(k=>keys.includes(k)),
+      'Konfirmasi ketiga satuan sumber secara bersamaan.');
+    const c=structuredClone(this.cfg);
+    if (keys.includes('fluid')) {
+      requireValid(['water','biodiesel'].includes(values.fluid),'Fluida tidak dikenal.');
+      c.fluid=values.fluid;
+      Object.assign(c,c.fluids[c.fluid]);
+    }
+    for (const k of keys) {
+      const value=values[k];
+      if (k==='fluid') continue;
+      if (k==='calibration') {
+        requireValid(validDay(value) && value<=dayWIB(now),'Tanggal kalibrasi tidak valid atau di masa depan.');
+        c.calibration=value;
+      } else if (units.includes(k)) {
+        requireValid(fields[k].includes(value),'Satuan tidak dikenal.');
+        c[k]=value;
+      } else c[k]=number(value);
+    }
+    requireValid(c.low>0 && c.low<c.high && c.min_flow>0 && c.stale>0 && c.offline>c.stale &&
+      Number.isInteger(c.consecutive) && c.consecutive>=1 && c.consecutive<=60,
+      'Periksa ambang, laju minimum, jeda atau jumlah sampel.');
+    if(keys.includes('low')!==keys.includes('high'))throw Error('Isi kedua ambang densitas sekaligus.');
+    if (keys.includes('low') && keys.includes('high')) c.confirmed=true;
+    c.fluids[c.fluid]={low:c.low,high:c.high,confirmed:c.confirmed};
+    const changed=k=>c[k]!==this.cfg[k];
+    const profileChanged=['fluid',...units].some(changed);
+    const limitsChanged=['low','high','confirmed','min_flow','consecutive','stale','offline'].some(changed);
+    return this.atomic(()=>{
+      if (profileChanged) {
+        c.segment++;
+        for (const name of ['LOW','HIGH']) this.alarm(name,false,now,'perubahan profil atau satuan');
+      }
+      if (profileChanged || limitsChanged) {
+        this.disarm('perubahan profil atau ambang',now);
+        c.transfer_expected=false;
+        if (this.scenario==='restriction') this.scenario='normal';
+        this.streak=0;
+      }
+      this.cfg=c;
+      this.save();
+      this.audit('config',c,now);
+      this.tick(now);
+    });
+  }
+
+  demo(scenario) {
+    requireValid(this.mode==='demo','Skenario hanya tersedia dalam simulator.');
+    const now=this.clock();
+    if (['normal','high','low','stop','resume','idle'].includes(scenario)) {
+      this.scenario=scenario==='resume'?'normal':scenario;
+    } else if (scenario==='expired') {
+      this.configure({calibration:dayWIB(now-380*DAY)});
+    } else if (scenario==='reset') {
+      this.disarm('reset simulator',now);
+      this.scenario='normal';
+      const d=defaults('demo');
+      this.configure({...Object.fromEntries(['min_flow','stale','offline','consecutive','calibration',
+        'flow_unit','total_unit','density_unit'].map(k=>[k,d[k]])),
+        low:d.fluids[this.cfg.fluid].low,high:d.fluids[this.cfg.fluid].high});
+    } else if (scenario==='restriction') {
+      this.disarm('pengulangan skenario simulator',now);
+      this.cfg.transfer_expected=true;
+      this.scenario='restriction';
+      // Simulator saja boleh memakai riwayat normal untuk mempercepat demonstrasi.
+      const rows=this.recentRows(10).reverse();
+      if (this.observe(now).status==='online' && rows.length===10 && rows.every((r,i)=>
+        r.scenario==='normal' && r.flow>=this.cfg.min_flow && r.density>=this.cfg.low &&
+        r.density<=this.cfg.high && (!i || !discontinuity(rows[i-1],r,this.cfg)))) {
+        for (const r of rows) this.checkTubing(r,true,now);
+      }
+    } else throw new Error('Skenario tidak dikenal.');
+    this.audit('demo',scenario,now);
+  }
+
+  acknowledge(id,by) {
+    requireValid(Number.isSafeInteger(Number(id)) && Number(id)>0 && typeof by==='string' &&
+      /^[\p{L}\p{N} ._'-]{1,48}$/u.test(by) && by.trim(),'Periksa nomor alarm dan nama operator.');
+
+    const ev=this.events.find(e=>e.id===Number(id));
+    requireValid(ev&&!ev.ack,'Alarm sudah diakui atau tidak ditemukan.');
+    ev.ack=ISO(this.clock());ev.by=by.trim();this.dirty=true;
+    this.audit('ack',{id:ev.id,by:ev.by});
+  }
+  state(limit=3600) {
+    const now=this.clock();
+    const metrics=this.tick(now);
+    const c=this.cfg;
+    const n=Math.min(3600,Math.max(1,Math.floor(Number(limit)||1)));
+
+    const desc=this.recentRows(Math.max(60,n));
+    const events=this.events.slice().reverse();
+    const critical=[...this.active.keys()].some(k=>alarms[k][0]==='critical');
+    return {mode:this.mode,profile:'bunker',source:this.source,device:'FT-01',broker:this.broker,
+      mqtt_count:this.mqtt_count,mqtt_rejected:this.mqtt_rejected,now:ISO(now),...metrics,
+      severity:critical?'critical':this.active.size?'warning':'normal',
+      units:{flow:c.flow_unit,totalizer:c.total_unit,density:'kg/m³',temperature:'°C',inventory:c.total_unit},
+      sample:desc[0]||null,history:desc.slice(0,n).reverse(),events,config:structuredClone(c),
+      stats:statsFor(metrics.status==='online'?desc:[],c),health:this.health(metrics.status),scenario:this.scenario};
+  }
+
+
+  exportCSV(){
+    return [columns.join(','),...this.rows.map(r=>columns.map(k=>r[k]??'').join(','))].join('\r\n')+'\r\n';
+  }
+  backup(){
+    return {cfg:this.cfg,events:this.events,nextId:this.nextId,audits:this.audits,
+        rows:this.rows.map(r=>columns.map(k=>r[k]))};
+  }
+}
+function sim(m,at) {
+  const n=(m.last?.seq||0)+1, c=m.cfg, stage=m.scenario;
+  const restricted=stage==='restriction' && m.baseline!==null;
+  const rho=(c.fluid==='water'?998:840) + 0.94*Math.sin(n*.48) + 0.64*Math.sin(n*.92)
+    +(stage==='low'?-37:stage==='high'||restricted?37:0);
+  const q=stage==='idle'?0:restricted?m.baseline*0.5:
+   (12500+110*Math.sin(n*.18)+55*Math.sin(n*.87)) / ({'L/h':1,'L/min':60,'m³/h':1000}[c.flow_unit]);
+  const date=new Date(at+7*3600e3).toISOString().slice(0,19).replace('T',' ');
+  let v=m.last?.totalizer??3187;
+  if(m.last && m.last.total_unit!==c.total_unit) v*=c.total_unit==='L'?1000:.001;
+  if(m.last && m.last.segment===c.segment && q>0 && m.last.flow>0){
+    const seconds=(Date.parse(date.replace(' ','T')+'Z')-Date.parse(m.last.terminal_time.replace(' ','T')+'Z'))/1000;
+    if(seconds<c.stale)v+=(m.last.flow+q)*seconds/2*({'L/h':1/3600,'L/min':1/60,'m³/h':1/3.6}[c.flow_unit])/(c.total_unit==='L'?1:1000);
+  }
+  return {_groupName:'Flowmeter',_terminalTime:date,bunkerDensity:(rho/(c.density_unit==='kg/m³'?1:1000)).toFixed(6),
+    bunkerFlowrate:+q.toFixed(5),bunkerTotalVolume:+v.toFixed(6),bunkerTemperature:+(33+.32*Math.sin(n*.11)).toFixed(2)};
+}
+
+
+const meter=new Meter('demo');
+const start=Date.now();
+for(let i=120;i>0;i--){ const at=start-i*1000;meter.ingest(sim(meter,at),at); }
+function update(){
+ const now=Date.now();
+ if(meter.scenario!=='stop'){
+  const value=sim(meter,now);
+  if(!meter.last||value._terminalTime>meter.last.terminal_time)meter.ingest(value,now);
+ }
+ meter.tick(now);
+}
+update();setInterval(update,1000);
+return meter;
+})();
+async function request(path,opts={}){
+ try{
+ const m=localModel;const body=JSON.parse(opts.body||'{}');
+ if(path.startsWith('state?')){
+ const s=m.state(Number(path.split('=').pop())||125);
+ s.can_edit=true;s.storage='memori';
+ return new Response(JSON.stringify(s),{headers:{'Content-Type':'application/json'}});
+ }
+ if(path==='export.csv')return new Response(m.exportCSV(),{headers:{'Content-Type':'text/csv;charset=utf-8'}});
+ if(path==='demo')m.demo(body.scenario);
+ else if(path==='ack')m.acknowledge(body.id,body.by);
+ else if(path==='config')m.configure(body);
+ else throw Error('Perintah tidak tersedia pada simulasi lokal.');
+ return new Response(JSON.stringify({ok:true}));
+ }catch(e){return new Response(JSON.stringify({error:e.message}),{status:400});}
+}
+$('logout').onclick=()=>location.reload();
+async function downloadCsv(el){
+  const id=session;
+  el.disabled=true;
+  try{
+    const res=await request('export.csv');
+    if(!res.ok)throw Error('CSV tidak tersedia.');
+    const blob=await res.blob();
+    if(session!==id)return;
+    const file=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=file;a.download=lab?'FT-01-simulator.csv':'FT-01.csv';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(file),60000);
+  }catch{if(session===id)toast('Unduhan CSV gagal. Periksa koneksi dan coba lagi.');}
+  finally{el.disabled=false;}
+}
+async function poll(){
+  if(!accessKey)return;
+  clearTimeout(nextPoll);
+  const id=++pollId,controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),4000);
+  try{
+    const res=await request('state?limit='+(page==='tren'?3600:125),{cache:'no-store',signal:controller.signal});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const next=await res.json();
+    if(id!==pollId)return;
+    
+    remember(accessKey);document.body.classList.remove('locked');
+    const rebuild=!state||state.can_edit!==next.can_edit||state.profile!==next.profile||state.mode!==next.mode||state.config.segment!==next.config.segment;
+    localControls=next.can_edit===true; state=next;failed=false;
+    // Pada sesi baru, sampel dari arsip tetap bisa dilihat di Tren historis.
+    if(waitingMQTT()){
+      state.sample=null;state.age=null;state.stats={count:0};state.status='offline';
+    }
+    parameters();
+    if(rebuild)build();
+    render();
+  }catch(err){
+    if(id!==pollId)return;
+    failed=true;
+    if(state){header();if($('metrics')){$('metrics').classList.add('stale');health();}if($('mqttPanel'))mqttPanel();if($('tubing'))detail();if($('raw'))$('raw').innerHTML=profileSummary();}
+    else {
+      $('accessError').textContent='Node-RED belum merespons. Mencoba kembali…';
+      $('accessSubmit').disabled=false;
+    }
+    console.warn(err);
+  }finally{
+    clearTimeout(timeout);
+    if(id===pollId)nextPoll=setTimeout(poll,1000);
+  }
+}
+function modal(title,html){
+  $('dialogTitle').textContent=title;$('modalBody').innerHTML=html;$('modalError').textContent='';$('modal').showModal();
+}
+async function post(path,payload,success){
+  if(!localControls||!accessKey)return;
+  const id=session;
+  const buttons=$('modalBody').querySelectorAll('button');
+  buttons.forEach(b=>b.disabled=true);
+  try{
+    const res=await request(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const body=await res.json();if(session!==id)return;
+    if(!res.ok||body.error)throw Error(body.error||'Perubahan gagal.');
+    $('modal').close();toast(success);poll();
+  }catch(err){if(session!==id)return;if($('modal').open)$('modalError').textContent=err.message;else{toast(err.message);$('fluid').value=state.config.fluid;}}
+  finally{buttons.forEach(b=>b.disabled=false);}
+}
+function demo(){
+  const cfg=state.config, center=cfg.fluid==='water'?998:840;
+  const choices=[
+    ['normal','check','Aliran normal','Sekitar '+center+' kg/m³'],
+    ['expired','calendar','Kalibrasi habis','Uji notifikasi tahunan'],
+    ['low','down','Densitas rendah','Sekitar '+(center-37)+' kg/m³'],
+    ['high','up','Densitas tinggi','Sekitar '+(center+37)+' kg/m³'],
+    ['idle','meter','Tanpa aliran','Meter tetap mengirim data'],['stop','stop','Putus sinyal','Hentikan sampel'],
+    ['resume','signal','Sambung ulang','Pulihkan aliran normal'],
+    ['restriction','flow','Hambatan tubing','Aktifkan pemantauan, lalu uji aliran rendah dan densitas tinggi.']
+  ];
+  modal('Kontrol demo','<p>Simulasi lokal di browser. Data ini tidak dikirim ke broker MQTT. Alarm densitas memerlukan '+fmt(cfg.consecutive)+' sampel berurutan. Data terlambat setelah '+cfg.stale+' detik dan offline setelah '+cfg.offline+' detik.</p><div class="demoGrid">'+choices.map(([id,ic,label,hint])=>'<button data-scenario="'+id+'" aria-pressed="'+(id==='expired'?state.days<0:state.scenario===id)+'">'+icon(ic)+label+'<small>'+hint+'</small></button>').join('')+'</div><button data-scenario="reset">'+icon('refresh')+'Pulihkan setelan awal</button><p class="hint" style="margin-top:10px">Pemulihan mengatur ulang ambang dan tanggal kalibrasi simulator. Riwayat tetap tersimpan.</p>');
+}
+function acknowledge(id){
+  const event=state.events.find(e=>e.id===id);
+  if(!event)return;
+  modal('Akui alarm','<form id="ackForm"><p>'+escapeHTML(event.message)+'</p><label>Nama operator<input name="by" autocomplete="name" required maxlength="48" placeholder="Nama pemeriksa"></label><p class="hint">Pengakuan dicatat beserta waktu dan nama. Alarm aktif tetap ditampilkan sampai kondisi pulih.</p><div class="tools"><button class="primary">Simpan ACK</button></div></form>');
+  $('ackForm').onsubmit=e=>{e.preventDefault();post('ack',{id,by:e.target.elements.by.value.trim()},'Pengakuan alarm tersimpan.');};
+}
+function configure(){
+  const c=state.config;
+  const field=(name,label,value,step='any')=>'<label>'+label+'<input type="number" min="'+(step===1?1:0.001)+'" name="'+name+'" step="'+step+'" '+(pending&&['low','high'].includes(name)?'':'required')+' value="'+(value??'')+'"></label>';
+  const pending=c.confirmed===false;
+  modal('Atur pemantauan · '+fluidName(),'<form id="settings"><p>Periksa sertifikat kalibrasi dan tetapkan batas sesuai jenis BBM, suhu proses, dan satuan terverifikasi.</p><label>Kalibrasi terakhir<input type="date" name="calibration" value="'+escapeHTML(c.calibration)+'"></label><div class="equal">'+field('low','Minimum (kg/m³)',pending?'':c.low)+field('high','Maksimum (kg/m³)',pending?'':c.high)+field('min_flow','Aliran min. ('+measures.flow.unit+')',c.min_flow)+field('consecutive','Sampel berurutan',c.consecutive,1)+field('stale','Terlambat (detik)',c.stale)+field('offline','Offline (detik)',c.offline)+'</div>'+(pending?'<label class="checkLabel"><input type="checkbox" id="confirmLimits">Satuan dan ambang densitas sudah dikonfirmasi.</label><p class="hint">Kosongkan kedua ambang untuk hanya memperbarui kalibrasi atau waktu pemantauan.</p>':'')+'<div class="tools"><button class="primary">Simpan setelan</button></div></form>');
+  $('settings').onsubmit=e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(e.target));
+    if(!data.calibration)delete data.calibration;
+    if(pending&&data.low===''&&data.high===''){delete data.low;delete data.high;}
+    else if(pending&&(!data.low||!data.high||!$('confirmLimits').checked)){
+      $('modalError').textContent='Masukkan dan konfirmasi kedua ambang untuk mengaktifkan evaluasi densitas.';return;
+    }
+    for(const key in data)if(key!=='calibration')data[key]=Number(data[key]);
+    post('config',data,'Setelan pemantauan tersimpan.');
+  };
+}
+function configureUnits(){
+  const c=state.config;
+  const choices=(name,label,options)=>'<label>'+label+'<select name="'+name+'">'+options.map(v=>'<option '+(c[name]===v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+  modal('Satuan sumber','<form id="unitsForm"><p>Sesuaikan dengan keluaran terminal. Perubahan satuan memulai segmen grafik baru. Riwayat lama tetap tersedia di CSV.</p>'+
+    choices('flow_unit','Laju alir',['L/min','L/h','m³/h'])+choices('total_unit','Totalizer dan inventori',['L','m³'])+
+    choices('density_unit','Densitas',['g/cm³','kg/L','kg/m³'])+
+    '<p class="hint">Ringkasan mengubah L/h ke kL/h serta L ke kL. Ambang densitas selalu dalam kg/m³. Periksa kembali batas minimum aliran ketika satuan berubah.</p><div class="tools"><button class="primary">Konfirmasi satuan</button></div></form>');
+  $('unitsForm').onsubmit=e=>{e.preventDefault();post('config',Object.fromEntries(new FormData(e.target)),'Satuan sumber tersimpan.');};
+}
+$('fluid').onchange=e=>{
+  const fluida=e.target.value;
+  post('config',{fluid:fluida},'Profil '+(fluida==='water'?'Water':'Biodiesel')+' · Grafik dimulai dari sampel berikutnya.');
+};
+$('openDemo').onclick=demo;$('closeModal').onclick=()=>$('modal').close();
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a');if(!el)return;
+  if(el.id==='downloadCsv'){downloadCsv(el);return;}
+  const data=el.dataset;
+  if(data.metric)metric=data.metric;
+  if(data.filter){filter=data.filter;events();}
+  if(data.ack)acknowledge(Number(data.ack));
+  if(el.id==='transferExpected'){
+    const expected=!state.health.armed;
+    post('config',{transfer_expected:expected},expected?'Pemantauan transfer aktif.':'Pemantauan hambatan tubing dihentikan.');
+  }
+  if(data.config!==undefined)configure();
+  if(data.units!==undefined)configureUnits();
+  if(data.scenario)post('demo',{scenario:data.scenario},'Simulasi · '+el.textContent.split(el.querySelector('small')?.textContent||'\n')[0]);
+});
+window.addEventListener('resize',()=>{if(state)drawChart();});
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('akses'))startSession();
+  else route();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){lockFromCache();startSession();}});
+function lockFromCache(){
+  let code='';try{code=sessionStorage.getItem(storeName)||'';}catch{}
+  lock();remember(code);
+}
+startSession();
+
+</script></body>
+</html>
